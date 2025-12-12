@@ -10,28 +10,26 @@
 </head>
 <body>
 
-<label for="">Количество зданий <input type="text" placeholder="Введите количество" data-num-buildings></label><br><br>
-<label for="">Количество секций в здании <input type="text" placeholder="Введите количество" data-num-sections></label><br><br>
 <label for="">Этажность <input type="text" placeholder="Введите этажность" data-num-floors></label><br><br>
 <label for="">Высота этажа  <input type="text" placeholder="Введите высоту" data-floor-height></label><br><br>
 <label for="">Заселенность чел/кв  <input type="text" placeholder="Введите значение" data-population></label><br><br>
 <label for="">Количество приборов на этаже <input type="text" placeholder="Введите количество" data-num-devices></label><br><br>
 <label for="">Количество квартир на этаже <input type="text" placeholder="Введите количество" data-num-apartments></label><br><br>
-<label for="">q<sup>B0</sup><sub>сут</sub> <input type="text" data-qDB0-input></label><br><br>
-<label for="">∑H<sub>il</sub> <input type="text" data-hIl-input></label><br><br>
-<label for="">l длина ввода <input type="text" data-l-input></label><br><br>
-<label for="">H<sub>гр</sub> <input type="text" data-hG-input></label><br><br>
-<label for="">d на вводе <input type="text" data-d-input></label><br><br>
-<!--new part 25.11-->
-<label for="">Глубина промерзания h2 <input type="text" data-h2-input></label><br><br>
-<!--new part 30.11-->
-<label for="">N приборов <input type="text" data-n-input></label><br><br>
+
+<label for="">Диаметр люка КГВ <input type="text" data-diameter-input></label><br><br>
+<label for="">Отметка планировки <input type="text" data-mark-input></label><br><br>
+<label for="">Превышение пола первого этажа <input type="text" data-exceeding-input></label><br><br>
+<label for="">Толщина перекрытия <input type="text" data-floor-thickness-input></label><br><br>
+<label for="">Высота подвала <input type="text" data-basement-height-input></label><br><br>
+<label for="">Потери напора по всей длине Ндл <input type="text" data-pressure-losses-input></label><br><br>
+<label for="">Расчётный расход q <input type="text" data-q-input></label><br><br>
+<label for="">Hгар <input type="text" data-h-gar></label><br><br>
+<label for="">h глубина заложения<input type="text" data-h-input></label><br><br>
 
 <h1 class="chapter-heading">
     <a name="_Toc211027131" class="chapter-anchor">
-        <span class="chapter-number">2.</span>
+        <span class="chapter-title">ВВЕДЕНИЕ</span>
     </a>
-    <span class="chapter-title">ВВЕДЕНИЕ</span>
 </h1>
 
 <p class="mso-normal">
@@ -72,1560 +70,492 @@
     </span>
 </p>
 
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-
-<p class="mso-normal">
-    <span class="text-content">
-        Научный потенциал в стране огромен и нет сомнения в том, что задачи, поставленные перед данной дисциплиной, будут выполнены.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Обоснование принятых санитарно-технических систем и их основные параметры.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        1. В связи с высокой степенью благоустройства, здание оборудуется: мойками на кухне, умывальником, унитазом со смывным бачком и ваннами
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        2. Для поддержания окружающей территории в оптимальном состоянии предусматриваем поливочный водопровод для поливки зеленых насаждений, уборки территории и т.д.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        3. В связи с наличием централизованного водопровода в городе в качестве водопитателя принимаем наружные сети диаметром d = 200 мм.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        4. В связи с тем, что наружный водопровод работает стабильно, резервного водопитателя и запасно-регулирующих емкостей не предусматриваем.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        5. Для уменьшения капитальных и эксплуатационных затрат предусматриваем объединенную хозяйственно-питьевую и поливочную систему холодного водоснабжения.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        6. Для отвода бытовых стоков принимаем бытовую канализацию К1, которая должна отводить сточные воды в дворовую сеть канализации и далее в уличную канализационную сеть.
-    </span>
-</p>
-
-
-<p class="mso-normal">
-    <span class="text-content">
-        - Системы внутреннего водопровода здания предусматриваем с учетом санитарно-гигиенических и противопожарных требований, требований технологии производства, а также с учетом принятой (существующей) схемы наружного водоснабжения.
-    </span>
-</p>
-
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        - Системы водопровода холодной воды проектируем, обеспечивая санитарно-гигиенические требования водопотребителей, с учетом качества воды проектируемой (существующей) системы наружного водоснабжения, требований технологии производства; предусматриваем мероприятия по снижению непроизводительных расходов воды, шума и вибрации.-->
-<!--    </span>-->
-<!--</p>-->
-
 <br clear="all" style="page-break-before: always;">
 
 <div class="content-container">
     <h1 class="chapter-heading">
         <a name="_Toc211027132" class="chapter-anchor">
-            <span class="chapter-number">3.</span>
+            <span class="chapter-number">1.</span>
         </a>
-        <span class="chapter-title">ВНУТРЕННИЕ СИСТЕМЫ ВОДОСНАБЖЕНИЯ И ВОДООТВЕДЕНИЯ</span>
+        <span class="chapter-title"> Проектирование системы холодного водоснабжения</span>
     </h1>
 
     <div class="subchapter-container">
         <h2 class="subchapter-heading">
             <a name="_Toc211027133" class="chapter-anchor">
-                <span class="chapter-number">3.1</span>
+                <span class="chapter-number">1.1</span>
             </a>
-            <span class="chapter-title"> Водопровод холодной воды:</span>
+            <span class="chapter-title"> Решение схемы водоснабжения объекта</span>
         </h2>
     </div>
 </div>
 
 <p class="mso-normal">
     <span class="text-content">
-        Для обеспечения бесперебойности подачи воды всем потребителям в течение всего срока службы здания, принимаем схему, состоящую из одного ввода, одного водомерного узла для потребителей водопроводной сети, трубопроводной арматуры и водоразборной арматуры.
+        Генплан (М 1:500). Водопроводная сеть, включающая трубопроводы ввода в ЦТП и в здание, должна иметь минимальную протяжённость. Трубопроводы ввода водопровода прокладываются на расстоянии не менее 3 м от фундамента здания и других параллельных коммуникаций. Люк колодца городского водопровода (КГВ) имеет диаметр <span id="diameter-input-1"></span> мм, проектные габариты центрального теплового пункта (ЦТП) 6×9 м. ЦТП располагается не менее, чем в 12 м от наружной стены здания. Отметка планировки выбирается произвольно из числа горизонталей на генплане участка.
     </span>
 </p>
 
 <p class="mso-normal">
     <span class="text-content">
-        Для определения необходимости установки насосов, для повышения давления, определяем ориентировочный требуемый напор в системе:
-    </span>
-</p>
-
-<div id="hiddenFormulaHtr"></div>
-<div id="formulaHtr" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasHtr" style="display: none; text-indent: 1.25cm;"></canvas>
-
-
-<p class="mso-normal">
-    <span class="text-content">
-        Т.к Н<sub>тр</sub> > Н<sub>гар</sub> значит, в моей системе необходима установка насоса.
+        План первого этажа. На плане первого этажа изображаются проекции водопроводных стояков с их нумерацией СтВ1-1, СтВ1-2 и т.д. (всего 10 стояков), подводки к санитарно-техническим приборам. Проставляются отметки первого этажа (<span id="data-mark-input-text"></span> м + <span id="data-exceeding-input-text1"></span> м = <span id="data-mark-ff-text1"></span> м, где <span id="data-exceeding-input-text2"></span> м превышение пола первого этажа над отметкой планировки согласно п. 8 задания) и последнего (<span id="data-mark-ff-text2"></span> м + (<span id="data-floor-height-text1"></span> м + <span id="data-floor-thickness-text1"></span> м) × <span id="data-num-floors-text1"></span> эт. = <span id="data-mark-lf-text1"></span> м, где <span id="data-floor-height-text2"></span> м –высота этажа, <span id="data-floor-thickness-text2"></span> м – толщина перекрытия).
     </span>
 </p>
 
 <p class="mso-normal">
     <span class="text-content">
-        Допустимое давление перед нижней водоразборной точкой не должно превышать 45 м. вод.ст. (0.45МПа)
+        План подвала. На плане подвала изображается водопроводная магистраль, подводки к стоякам и места установки поливочных кранов (1 кран: со стороны фасада наружной стороны здания на высоте 0,35 м от отмостки). Материал водопроводной сети – оцинкованная сталь; диаметр принимается по расчёту.
     </span>
 </p>
 
 <p class="mso-normal">
     <span class="text-content">
-        В проектируемом задании:
+        Проставляется отметка пола подвала (<span id="data-mark-ff-text3"></span> м – <span id="data-floor-thickness-text3"></span> м – <span id="data-basement-height-text1"></span> м = <span id="data-mark-b-text1"></span> м, где <span id="data-floor-thickness-text4"></span> м – толщина перекрытия, а <span id="data-basement-height-text2"></span> м – высота подвала согласно п. 7 задания).
     </span>
 </p>
 
-<div id="hiddenFormulaHnijt"></div>
-<div id="formulaHnijt" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasHnijt" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Т.к Н<sub>ниж.т.</sub>< 45 м вод.ст., то принимаю однозонную схему водопроводной сети.
-    </span>
-</p>
-
-<div class = "subcontent-container">
-    <h2 class="subchapter-heading-0">
-        <a name="_Toc211027133" class="chapter-anchor">
-            <span class="chapter-number">3.2</span>
+<div class="subchapter-container">
+    <h2 class="subchapter-heading">
+        <a name="_Toc211027134" class="chapter-anchor">
+            <span class="chapter-number">1.2</span>
         </a>
-        <span class="chapter-title">Водопровод холодной воды:</span>
-    </h2>
-
-    <h3 class="subchapter-heading-0">
-        <a name="_Toc211027133" class="chapter-anchor">
-            <span class="chapter-number">3.2.1</span>
-        </a>
-        <span class="chapter-title">Водоразборная арматура.</span>
-    </h3>
-</div>
-
-<p class="mso-normal">
-    <span class="text-content">
-        В жилых квартирах в качестве водоразборных приборов принимаются смесители.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        1.	Кухня. Устанавливаем двухвентильный смеситель. Принимаем настольный смеситель на высоте 0,9 м;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        2.	В ванной комнате устанавливаем смеситель для умывальника с одной рукояткой и смеситель для ванны. Смеситель для умывальника удобен при пользовании, быстро регулируется t0 и расход, возможно перекрытие воды во время процедуры, что снижает непроизвольный расход воды (экономия).
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        3.	В санузле устанавливаем унитаз со смывным бачком. В смывном бачке устанавливаем поплавковый клапан с подводкой 15 мм. Клапан устанавливаем на высоте 0,8 м.
-    </span>
-</p>
-
-<div class = "subcontent-container">
-    <h2 class="subchapter-heading-0">
-        <a name="_Toc211027136" class="chapter-anchor">
-            <span class="chapter-number">3.3</span>
-        </a>
-        <span class="chapter-title">Водопроводная сеть.</span>
+        <span class="chapter-title"> Построение аксонометрической схемы внутреннего водопровода и гидравлический расчет водопроводных сетей.</span>
     </h2>
 </div>
 
 <p class="mso-normal">
     <span class="text-content">
-        Принимаем водопроводную сеть с нижней разводкой, размещенной в подвале,
-    </span>
-</p>
-
-<!--30.11 удалено-->
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        Внутреннюю водопроводную сеть принимаем из водогазопроводных стальных оцинкованных труб ГОСТ 3262-75-->
-<!--    </span>-->
-<!--</p>-->
-
-<div class = "subcontent-container">
-    <h2 class="subchapter-heading-0">
-        <a name="_Toc211027137" class="chapter-anchor">
-            <span class="chapter-number">3.4</span>
-        </a>
-        <span class="chapter-title">Внутриквартальные сети.</span>
-    </h2>
-</div>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Трубопроводы прокладываем в земле ниже глубины промерзания (по заданию 1,8 м) на 0,5 м.
+        Диктующим прибором является самый удаленный водоразборный прибор по направлению движения воды от ЦТП. В данном конкретном случае диктующим прибором является умывальник на 5 этаже. Таким образом, нумерация точек произведена от диктующего прибора: умывальника на <span id="data-num-floors-text2"></span> этаже на стояке СтВ1-1 до ЦТП. Всего на расчётном направлении получено 16 расчётных точек или 15 расчётных участков. Принцип расстановки расчётных точек по принятому направлению, следующий: точка проставляется в местах раздвоения потока воды. На аксонометрической схеме допустимо показывать санитарные приборы и подводки к ним на последнем этаже здания. Допускается также обрезание стояков (кроме диктующего), которое производится после указания места установки запорной арматуры на подводке к стояку (или на стояке) в подвале здания.
     </span>
 </p>
 
 <p class="mso-normal">
     <span class="text-content">
-        При пересечении с фундаментом здания предусматриваем отверстие на 200 мм больше диаметра трубы, т.к это необходимо для предотвращения перелома трубы при осадке здания.
-    </span>
-</p>
-
-<div class = "subcontent-container">
-    <h2 class="subchapter-heading-0">
-        <a name="_Toc211027138" class="chapter-anchor">
-            <span class="chapter-number">3.5</span>
-        </a>
-        <span class="chapter-title">Трубопроводная арматура.</span>
-    </h2>
-</div>
-
-<p class="mso-normal">
-    <span class="text-content">
-        1. Перед поплавковым клапаном смывного бачка;
+        Последовательность гидравлического расчёта:
     </span>
 </p>
 
 <p class="mso-normal">
     <span class="text-content">
-        2. На ответвлении от стояка в квартиру;
+        1. По данным приложений СНиП составлена таблица 1.1 секундных расходов водопроводной и сточной вод.
     </span>
 </p>
 
 <p class="mso-normal">
     <span class="text-content">
-        3. У основания стояка;
+        В последующих расчётах q<sub>o</sub><sup>общ</sup> принимается равным 0,25 л/с, а q<sub>o</sub><sup>хол</sup> = 0,18 л/с (т.к. величины расходов принимаются по наибольшему значению из табл. 1).
     </span>
 </p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        4. На входе и выходе здания;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        5. В водомерном узле, до и после счетчика воды;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        6. В установках для повышения давления до и после насосов;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        7. На вводе в систему;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        8. На обводной линии установки для повышения давления;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        9. В колодцах на ответвлении от наружной сети;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        10. У основания стояков устанавливаем спускные краны для ремонтных работ.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        В качестве запорной арматуры принимаем:
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        1.	На магистралях при входе в здание задвижки МЗВ Dn-50 (Pn-1,6 МПа);
-    </span>
-</p>
-
-<!--30.11 удалено-->
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        2.	У основания стояков – шаровые краны из нержавеющей стали Naval (фланец) DN 15-250, PN 2;-->
-<!--    </span>-->
-<!--</p>-->
-
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        3.	У основания пожарных стояков принимаем шаровые краны из нержавеющей стали Naval (фланец) DN 15-250, PN 25;-->
-<!--    </span>-->
-<!--</p>-->
-
-<!--30.11 изменен текст(номер)-->
-<p class="mso-normal">
-    <span class="text-content">
-        2.	На квартирных подводках – шаровые краны Naval (внутренняя резьба)    DN 10-50.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        - Допускается использовать водоразборную арматуру верхних этажей. В нижних точках системы предусматриваем спускную арматуру. Допускается использовать водоразборную арматуру нижних этажей.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Устанавливаем предохранительную арматуру – обратные клапаны - после насосных установок
-    </span>
-</p>
-
-<div class = "subcontent-container">
-    <h2 class="subchapter-heading-0">
-        <a name="_Toc211027139" class="chapter-anchor">
-            <span class="chapter-number">3.6</span>
-        </a>
-        <span class="chapter-title">Поливочный водопровод.</span>
-    </h2>
-</div>
-
-<p class="mso-normal">
-    <span class="text-content">
-        На каждые 60-70 м периметра здания предусматриваем по одному поливочному крану, размещаемому в коверах (небольшой колодец в земле для размещения поливочного крана) около здания или в нишах наружных стен здания.
-    </span>
-</p>
-
-<!--30.11 изменен текст([1])-->
-<p class="mso-normal">
-    <span class="text-content">
-        Расчетные расходы определяем по методике СП 30.13330.2020 [1].
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027140" class="chapter-anchor">
-        <span class="chapter-number">3.7</span>
-    </a>
-    <span class="chapter-title">Определение расчетных расходов для жилых зданий:</span>
-</h2>
-
-<h3 class="subchapter-heading-0">
-    <a name="_Toc211027141" class="chapter-anchor">
-        <span class="chapter-number">3.7.1</span>
-    </a>
-    <span class="chapter-title">Число потребителей:</span>
-</h3>
-
-<p class="mso-normal">
-    <span class="text-content">
-        U = U<sub>0</sub> * n<sub>кв.на эт.</sub> * n<sub>секц.</sub> * n<sub>эт.</sub> * n<sub>зд.</sub>, (3.2) где:
-    </span>
-</p>
-
-<!--30.11 изменена логика подстановки данных из ввода-->
-<p class="mso-normal">
-    <span class="text-content">
-        U<sub>0</sub> – заселенность. U<sub>0</sub> = <span id="data-population"></span> (чел./км²)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        n<sub>кв.на эт.</sub> – число квартир на этаже. n<sub>кв.на эт.</sub> = <span id="data-num-apartments"></span> (шт.)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        n<sub>секц.</sub> – количество секций. n<sub>секц.</sub> = <span id="data-num-sections"></span> (шт.)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        n<sub>эт.</sub> – число этажей в доме. n<sub>эт.</sub> = <span id="data-num-floors"></span> (шт.)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        n<sub>дом</sub> – число домов на генплане. n<sub>зд.</sub> = <span id="data-num-buildings"></span> (шт.)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        U = <data u-calculate> </data>
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        U = <data u> </data>
-    </span>
-</p>
-
-<h3 class="subchapter-heading-0">
-    <a name="_Toc211027142" class="chapter-anchor">
-        <span class="chapter-number">3.7.2</span>
-    </a>
-    <span class="chapter-title">Число водозаборных точек:</span>
-</h3>
-
-<p class="mso-normal">
-    <span class="text-content">
-        N<sub>b0</sub> = <data Nb0-calculate> </data>
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-         N<sub>b1</sub> = <data Nb1-calculate> </data>
-    </span>
-</p>
-
-<h3 class="subchapter-heading-0">
-    <a name="_Toc211027143" class="chapter-anchor">
-        <span class="chapter-number">3.7.3</span>
-    </a>
-    <span class="chapter-title">Расчёт суточного расхода:</span>
-</h3>
-
-<div id="hiddenFormulaQd"></div>
-<div id="formulaQd" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQd" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<!--30.11 изменен текст ([1])-->
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>сут</sub> – суточная норма водопотребления холодной, горячей и общей воды, принимается по приложению А, табл. А2 СП 30.13330.2020 [1] (потребитель - жилое здание с централизованным горячим водоснабжением и с ваннами длинной более 1500-1700 мм.)
-    </span>
-</p>
-
-<div id="hiddenFormulaQdB0"></div>
-<div id="formulaQdB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQdB0" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaQdB1"></div>
-<div id="formulaQdB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQdB1" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        U = <data u-3> </data>
-    </span>
-</p>
-
-<div id="hiddenFormulaQb0"></div>
-<div id="formulaQb0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQb0" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaQb1"></div>
-<div id="formulaQb1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQb1" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<h3 class="subchapter-heading-0">
-    <a name="_Toc211027144" class="chapter-anchor">
-        <span class="chapter-number">3.7.4</span>
-    </a>
-    <span class="chapter-title">Расчёт среднечасового расхода:</span>
-</h3>
-
-<div id="hiddenFormulaQmh"></div>
-<div id="formulaQmh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQmh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где Т – период работы сети жилого здания, Т = 24 часа.
-    </span>
-</p>
-
-<div id="hiddenFormulaQB0mh"></div>
-<div id="formulaQB0mh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQB0mh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaQB1mh"></div>
-<div id="formulaQB1mh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQB1mh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<h3 class="subchapter-heading-0">
-    <a name="_Toc211027145" class="chapter-anchor">
-        <span class="chapter-number">3.7.5</span>
-    </a>
-    <span class="chapter-title">Расчёт max секундного расхода:</span>
-</h3>
-
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>сек</sub> = 5*α*q<sub>0</sub>;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Секундная вероятность действия сантехнических приборов вычисляется по формуле:
-    </span>
-</p>
-
-<div id="hiddenFormulaPs"></div>
-<div id="formulaPs" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPs" style="display: none; text-indent: 1.25cm;"></canvas>
-
-
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>0 час</sub> – норма расхода воды [л/час] одним потребителем в час наибольшего водопотребления, принимаем по таблице А2 СП30.13330.2020; [1]
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>0</sub> – расход воды [л/с] одним прибором в секунду, принимается по таблице А СП30.13330.2020;
-    </span>
-</p>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-       α(NP) принимается по таблице Б2 СП 30.13330.2020. [1]
-    </span>
-</p>
-
-<div id="hiddenFormulaPB0s"></div>
-<div id="formulaPB0s" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPB0s" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaA1NP"></div>
-<div id="formulaA1NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA1NP" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        α<sub>сек</sub><sup>B0</sup>(<span id="NP1-result"></span>) = <data a1-calculate> </data>
-    </span>
-</p>
-
-<div id="hiddenFormulaQsB0"></div>
-<div id="formulaQsB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQsB0" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaPB1s"></div>
-<div id="formulaPB1s" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPB1s" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaA2NP"></div>
-<div id="formulaA2NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA2NP" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        α<sub>сек</sub><sup>B1</sup>(<span id="NP2-result"></span>) = <data a2-calculate> </data>
-    </span>
-</p>
-
-<div id="hiddenFormulaQsB1"></div>
-<div id="formulaQsB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQsB1" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<h3 class="subchapter-heading-0">
-    <a name="_Toc211027146" class="chapter-anchor">
-        <span class="chapter-number">3.7.6</span>
-    </a>
-    <span class="chapter-title">Расчёт max часового расхода:</span>
-</h3>
-
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>max час</sub> = 0.005 * α * q<sub>0 час</sub>
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Часовая вероятность действия сантехнических приборов вычисляется по формуле::
-    </span>
-</p>
-
-<div id="hiddenFormulaPh"></div>
-<div id="formulaPh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>0</sub> – секундный расход прибора [л/с], принимается по таблице А2 СП30.13330.2020; [1]
-    </span>
-</p>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-        q<sub>0ч</sub> – часовой расход прибора [л/час], принимается по таблице А2 СП30.13330.2020; [1]
-    </span>
-</p>
-
-<div id="hiddenFormulaPhB0"></div>
-<div id="formulaPhB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPhB0" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaA3NP"></div>
-<div id="formulaA3NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA3NP" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        α<sub>ч</sub><sup>B0</sup>(<span id="NP3-result"></span>) =  <data a3-calculate> </data>
-    </span>
-</p>
-
-<div id="hiddenFormulaQhB0"></div>
-<div id="formulaQhB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQhB0" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaPhB1"></div>
-<div id="formulaPhB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPhB1" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaA4NP"></div>
-<div id="formulaA4NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA4NP" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<p class="mso-normal">
-    <span class="text-content">
-        α<sub>ч</sub><sup>B1</sup>(<span id="NP4-result"></span>) = <data a4-calculate> </data>
-    </span>
-</p>
-
-<div id="hiddenFormulaQhB1"></div>
-<div id="formulaQhB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQhB1" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQd"></div>
-<canvas id="canvasTableQd" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQmh"></div>
-<canvas id="canvasTableQmh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQmaxh"></div>
-<canvas id="canvasTableQmaxh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQmaxs"></div>
-<canvas id="canvasTableQmaxs" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 
 <p class="mso-heading">
     <span class="text-content">
-        Таблица А.1 «Расчётные расходы для жилого дома»
+        Секундные расходы водопроводной и сточной вод
     </span>
 </p>
 
 <div class="table-container">
     <table>
+        <thead>
         <tr>
-            <td>Система</td>
-            <td><div id="formulaTableQd">*формула*</div></td>
-            <td><div id="formulaTableQmh">*формула*</div></td>
-            <td><div id="formulaTableQmaxh">*формула*</div></td>
-            <td><div id="formulaTableQmaxs">*формула*</div></td>
+            <th rowspan="2">Санитарные приборы</th>
+            <th colspan="4">Секундные расходы, q<sub>0</sub>, л/с</th>
+            <th rowspan="2">Свободный напор, м</th>
         </tr>
         <tr>
-            <td>B0</td>
-            <td><span id="Qb0d-table"></span></td>
-            <td><span id="Qb0mh-table"></span></td>
-            <td><span id="Qb0maxh-table"></span></td>
-            <td><span id="Qb0maxs-table"></span></td>
+            <th>q<sub>0</sub><sup>общ</sup></th>
+            <th>q<sub>0</sub><sup>хол</sup></th>
+            <th>q<sub>0</sub><sup>гор</sup></th>
+            <th>q<sub>0</sub><sup>кан.</sup></th>
         </tr>
+        </thead>
+        <tbody>
         <tr>
-            <td>B1</td>
-            <td><span id="Qb1d-table"></span></td>
-            <td><span id="Qb1mh-table"></span></td>
-            <td><span id="Qb1maxh-table"></span></td>
-            <td><span id="Qb1maxs-table"></span></td>
-        </tr>
-    </table>
-</div>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-<!--<br clear="all" style="page-break-before: always;">-->
-
-<p class="mso-heading">
-    <span class="text-content">
-        1. Унитаз напольный (710х420мм) со сливным бачком с боковой подводкой:
-    </span>
-    <img src="img/img1.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <img src="img/img2.png" alt="">
-    <span class="text-content">
-        Цена: 140000 рублей
-    </span>
-</p>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-
-<p class="mso-heading">
-    <span class="text-content">
-        2.	Мойка (450х505):
-    </span>
-</p>
-
-<p class="mso-heading">
-    <img src="img/img3.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <img src="img/img4.png" alt="">
-</p>
-
-<p class="mso-heading">
-    Цена: 32476 рублей
-</p>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-
-<p class="mso-heading">
-    <span class="text-content">
-        3.	Раковина (550х400 мм):
-    </span>
-</p>
-
-<p class="mso-heading">
-    <img src="img/img5.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <img src="img/img6.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        Цена: 6000 рублей
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        ​
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        4.	Ванна (1500х750):
-    </span>
-</p>
-
-<p class="mso-heading">
-    <img src="img/img7.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <img src="img/img8.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        Цена: 11490 рублей
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027147" class="chapter-anchor">
-        <span class="chapter-number">3.8</span>
-    </a>
-    <span class="chapter-title">Выбор счетчиков воды для системы внутреннего холодного водоснабжения</span>
-</h2>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-        Диаметр условного прохода счетчика воды следует выбирать исходя из среднечасового расхода воды за период потребления (сутки), который не должен превышать эксплуатационный, принимаемый по таблице 12.1 СП 30.13330.2020. [1]
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Для выбора и расчета общедомового счетчика используем ранее вычисленные расходы водоснабжения:
-    </span>
-</p>
-
-<ul>
-    <li>Средний часовой расход холодной воды: q<sup>B0</sup><sub>ср час</sub> = <span id="Qb0mh-text"></span> м³/ч;</li>
-    <li>Максимальный секундный расход холодной воды: q<sup>B0</sup><sub>max сек</sub> = <span id="Qb0maxs-1"></span> м³/ч;</li>
-</ul>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Потери напора (давления) в счетчике h, м вод. ст., при максимальном расчетном расходе воды q<sup>B0</sup><sub>сек</sub>, л/с, следует определять по формуле:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        h<sub>вод</sub> = S * (q<sup>B0</sup><sub>сек</sub>)<sup>2</sup>, (3.6)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        <span id="hvv-check-params"></span>
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        <span id="hvv-check-calculate"></span>
-    </span>
-</p>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-        Отсюда, h = <span id="hvv-text"></span> м вод. ст. Потери напора не превышают 5 м вод. ст. (наибольшее допустимое значение для крыльчатых счетчиков, п. 12.16 СП 30.13330.2020). [1]
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Принимаем диаметр условного прохода водосчетчика d = <span id="d-text1"></span> мм.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Принимаем в проекте для общедомового водомерного узла системы ХВС счетчик ВСГН (АО «Тепловодомер», Россия) Ду <span id="d-text"></span> мм, оснащенный возможностью установки дополнительного модуля передачи данных.
-    </span>
-</p>
-
-<p class="mso-heading">
-    <img src="img/img10.png" alt="">
-</p>
-
-<p class="mso-heading">
-    Рисунок 1. Счетчик воды (ОА «Тепловодомер»)
-</p>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-        Общедомовой водомерный узел на вводе В1 представлен на схеме рис. 3. При конструировании трубной обвязки водомерного узла учтены требования п. 12.9 СП 30.13330.2020. [1]
-    </span>
-</p>
-
-<p class="mso-heading">
-    <img src="img/img12.png" alt="">
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        Рисунок 3. Схема общедомового водомерного узла на вводе водопровода В1 в здание: 1 – счетчик воды крыльчатый; 2 – фильтр механической очистки; 3 – задвижка; 4 – вентиль; 5 – кран шаровый; 6 – заглушка; 7 – тройник; 8 – отвод; 9 – переход стальной; 10, 11 – труба стальная водогазопроводная
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027148" class="chapter-anchor">
-        <span class="chapter-number">3.9</span>
-    </a>
-    <span class="chapter-title">Расчет ввода</span>
-</h2>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Для обеспечения долговечности ввода, прокладываемого в грунте, принимаем чугунные трубы, соединяемые в раструбах.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Здание присоединяем одним вводом к наружной сети. Между вводом на наружной сети водопровода предусматриваем запорную арматуру, для отключения подачи воды в здание при аварии на одном из участков сети.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Ввод прокладываем перпендикулярно наружной стене здания или фундамента для защиты ввода от просадки здания ввод прокладывается через гильзу.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Зазор между гильзой заделываем с помощью просмоленного каната и глины с целью защиты здания от попадания влаги и грунтовых вод.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        1. Ввод рассчитываем на пропуск максимально-секундного расхода общей воды. Из таблицы А.1 Приложения А: q<sup>B0</sup><sub>сек</sub> = <span id="Qb0maxs-3"></span> л/с.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        2. По таблице выбираем для данного расхода диаметр трубопровода, диаметр ввода так, чтобы скорость воды составляла 0,3-1,5 м/с.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Принимаем d<sub>вв</sub> = <span id="d-input-text"></span> мм ( v = <span id="v-text"></span> м/с).
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Потери на вводе определяются согласно формуле (3.7)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        h<sub>вв</sub> = i * L (1.7)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где: i = <span id="h-l-text"></span> – по таблице для данного расхода и диаметра, L<sub>вв</sub> – длина ввода (определяется по генплану), L<sub>вв</sub> = <span id="l-text"></span> м.;
-    </span>
-</p>
-
-<!--30.11 изменен текст-->
-<p class="mso-normal">
-    <span class="text-content">
-        Тогда h<sub>вв</sub> = <span id="h-l-calculate"></span> м
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027149" class="chapter-anchor">
-        <span class="chapter-number">3.10</span>
-    </a>
-    <span class="chapter-title">Определение напоров воды в системе холодного водоснабжения</span>
-</h2>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Величина требуемого напора H<sub>тр</sub>, м вод. ст., необходимого для подачи воды потребителю, определяется по формуле:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        H<sub>тр</sub> = H<sub>geom</sub>+∑ H<sub>il</sub> + H<sub>пр</sub> + ∑ H<sub>вод</sub> +H<sub>тепл</sub> + H<sub>l</sub><sup>ввод</sup>, (3.8)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где H<sub>geom</sub> - геометрическая высота расположения диктующего санитарно-технического прибора над точкой подключения, м вод. ст. (принимаем равной <span id="h-geom"></span> м вод. ст.);
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        ∑H<sub>il</sub> - сумма потерь напора на всех участках трубопровода диктующего направления, м вод. ст. (принимаем равной <span id="h-il-input"></span> м вод. ст. согласно гидравлическому расчету по табл. 1);
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        H<sub>пр</sub> - напор (давление) перед диктующим прибором, м вод. ст., принимаемое равным 20 м вод;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        ∑H<sub>вод</sub> - сумма потерь напора в узлах учета потребляемой воды (общем для жилого комплекса, общедомовом, индивидуальном), м вод. ст. (принимаем потери в общедомовом и квартирном счетчике <span id="h2-text"></span> м).
-    </span>
-</p>
-
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        H<sub>тепл</sub> - потери напора в теплообменнике (водонагревателе), принимаются равными 0 м вод.ст.;-->
-<!--    </span>-->
-<!--</p>-->
-
-<p class="mso-normal">
-    <span class="text-content">
-        H<sub>l</sub><sup>ввод</sup> - потери напора на вводе водопровода, при пропуске расхода воды на хозяйственно-питьевые нужды и (или) противопожарного расхода воды, м вод. ст.
-    </span>
-</p>
-
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        Потери напора на вводе водопровода (наружный участок) диаметром <span id="d-input-text"></span> мм:-->
-<!--    </span>-->
-<!--</p>-->
-
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        H<sub>l</sub><sup>ввод</sup> = <span id="h-l-calculate"></span> м вод.ст.-->
-<!--    </span>-->
-<!--</p>-->
-
-<!--<p class="mso-normal">-->
-<!--    <span class="text-content">-->
-<!--        где i – удельные потери напора единицы длины трубопровода (принимаем по табл. Шевелева Ф.А. равными <span id="h-l-text"></span>); l – длина наружного участка ввода (принимаем по генплану равной <span id="l-text"></span> м).-->
-<!--    </span>-->
-<!--</p>-->
-
-<p class="mso-normal">
-    <span class="text-content">
-        Требуемый напор воды составит:
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        H<sub>тр</sub> = <span id="htr-sum-text"></span> м вод.ст.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Гарантированный напор Н<sub>гар</sub>, м вод ст., в точке подключения к внутриквартальной сети водоснабжения составляет <span id="h-g-text"></span> м вод. ст. (по заданию), H<sub>тр</sub> ˃ Н<sub>гар</sub>, следовательно, необходимо предусматривать насос в системе внутреннего водоснабжения.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Рабочий напор насоса может быть определен по формуле:
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        H<sub>p</sub> = H<sub>geom</sub> + ∑ H<sub>l,tot</sub> + H<sub>пр</sub> - H<sub>гар</sub>=H<sub>тр</sub> - H<sub>гар</sub>, м вод. ст., (3.9)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Где ∑ H<sub>l,tot</sub> - сумма потерь напора (давления) в сети водопровода, м вод. ст.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Отсюда, H<sub>p</sub> = <span id="h-p-calculate"></span> м вод.ст.
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc21102720" class="chapter-anchor">
-        <span class="chapter-number">3.11</span>
-    </a>
-    <span class="chapter-title">Выбор насосов для систем внутреннего водоснабжения</span>
-</h2>
-
-<p class="mso-normal">
-    <span class="text-content">
-        В проекте предусматриваем одну насосную установку для повышения давления в системе ХВС. Работу насосной установки предусматриваем без бака запаса воды. При выборе марки и типа насосной установки ориентируемся на следующие показатели:
-    </span>
-</p>
-
-<ul>
-    <li>Расход: <span id="Qb0maxs-2"></span> л/с (<span id="Qb0maxs-b"></span> м³/ч)</li>
-    <li>Требуемый рабочий напор: <span id="h-p-text"></span> м вод. ст.;</li>
-</ul>
-
-<!--new part 25.11-->
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-
-<h1 class="chapter-heading">
-    <a name="_Toc211027150" class="chapter-anchor">
-        <span class="chapter-number">4.</span>
-    </a>
-    <span class="chapter-title">Системы внутреннего водоотведения</span>
-</h1>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027151" class="chapter-anchor">
-        <span class="chapter-number">4.1</span>
-    </a>
-    <span class="chapter-title"> Система бытовой канализации</span>
-</h2>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Для жилого многоквартирного здания со встроенными помещениями общественного назначения запроектирована самотечная бытовая канализация К1 для отведения сточных вод от санитарно-технических приборов. Система К1 запроектирована из полиэтиленовых труб диаметром 50 и 110 мм по ГОСТ 22689-2014. Фасонные части предусмотрены из аналогичного материала. Согласно требованиям п. 18.4 СП 30.13330.2020 [1] в проекте предусмотрены косые крестовины и тройники для присоединения поэтажных отводов к стоякам, а также в точках подключения стояков к сборным горизонтальным трубопроводам.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Для возможности устранения засоров в системе К1 предусмотрены прочистки и ревизии, устанавливаемые через каждые три этажа.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Выпуски бытовой канализации предусмотрены из труб НПХВ диаметром 110 мм по ГОСТ 32413-2013. Из аналогичных труб монтируется и дворовая канализационная сеть.
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027152" class="chapter-anchor">
-        <span class="chapter-number">4.2</span>
-    </a>
-    <span class="chapter-title">Определение расходов бытовых сточных вод</span>
-</h2>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Максимальный секундный расход сточных вод в стояке бытовой канализации определяется по формуле:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        q<sup>s</sup> = q<sup>tot</sup> + q<sub>0</sub><sup>S</sup>, л/с (4.1)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где q<sup>tot</sup> – максимальный общий секундный расход воды, л/с; q<sub>0</sub><sup>S</sup> - максимальный секундный расход стоков от прибора с максимальным водоотведением (для умывальника – 0,15 л/c; для ванн – 1,1 л/с; для унитаза – 1,6 л/с; стиральная машина – 1 л/с).
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Произведем определение максимального секундного расхода сточной воды для стояка К1-1:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        q<sup>s</sup> = q<sup>tot</sup> + q<sub>0</sub><sup>S</sup>, л/с
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где q<sup>tot</sup> – максимальный общий секундный расход воды, л/с, в стояке; q<sub>0</sub><sup>S</sup> - максимального секундного расход стоков от прибора (унитаза) – 1,6 л/с.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Максимальный общий секундный расход воды в Ст.В1-1 q<sup>tot</sup>, л/с, следует определять по формуле:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        q<sup>tot</sup> = 5q<sub>0</sub>α,
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где q<sub>0</sub> – общий секундный расход воды прибором, л/с (принимаем 0,3 л/с); α - коэффициент, определяемый по приложению Б в зависимости от общего числа приборов N на расчетном участке сети и вероятности их действия Р.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Вероятность действия приборов: P<sub>сек</sub><sup>B0</sup> = <span id="P-s-B0-1"></span>.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Поскольку величина вероятности не превышает 0,1, используем приложение Б.2 СП30.13330.2020 [1] для определения коэффициента α: N·P = <span id="N-B0"></span> · <span id="P-s-B0-2"></span> = <span id="NP"></span>. Отсюда α = <span id="a-1"></span>.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Максимальный общий секундный расход воды:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        q<sup>tot</sup> = 5q<sub>0</sub>α = 5 · 0,3 · <span id="a-2"></span> = <span id="q-tot-1"></span> л/с.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Максимальный секундный расход сточной воды для стояка К1-1:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        q<sup>s</sup> = <span id="q-tot-2"></span> + 1,6 = <span id="q-s"></span> л/с.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        В проекте принимаем полиэтиленовые трубы по ГОСТ 22689-2014 для монтажа систем внутренней канализации.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Максимальный секундный расход сточных вод в горизонтальном трубопроводе канализации:
-    </span>
-</p>
-
-<div class="mso-heading">
-    <div id="hiddenFormulaQsl"></div>
-    <div id="formulaQsl" style="text-indent: 1.25cm;">*формула*</div>
-    <canvas id="canvasQsl" style="display: none; text-indent: 1.25cm;"></canvas>
-</div>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где q<sub>hr</sub><sup>tot</sup> – максимальный общий часовой расход воды на расчетном участке, м³/ч; k<sub>s</sub> ‒ коэффициент, принимаемый по таблице 5.1 СП30.13330.2020 [1]; q<sub>0</sub><sup>s</sup>- расход стоков, л/с, от присоединяемого прибора с максимальной емкостью, принимаемый по таблице А.1 (для ванны – 1,1 л/с).
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Выбор расчетного уклона i, средней скорости сточной жидкости v, м/с, и наполнения h/d следует производить таким образом, чтобы было выполнено условие, характеризующее режим самоочищения в безнапорном трубопроводе (п. 19.1 СП 30.13330.2020 [1]):
-    </span>
-</p>
-
-<div class="mso-heading">
-    <div id="hiddenFormulaV"></div>
-    <div id="formulaV" style="text-indent: 1.25cm;">*формула*</div>
-    <canvas id="canvasV" style="display: none; text-indent: 1.25cm;"></canvas>
-</div>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где h/d –наполнение трубопровода сточной жидкостью (принимать в интервале от 0,3 до 0,8); V – скорость течения сточной воды, м/с (принимать не менее 0,7 м/с).
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        К = 0,5 – для трубопроводов из полимерных материалов;
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        К = 0,6 – для трубопроводов из других материалов.
-    </span>
-</p>
-
-<h2 class="subchapter-heading-0">
-    <a name="_Toc211027153" class="chapter-anchor">
-        <span class="chapter-number">4.3</span>
-    </a>
-    <span class="chapter-title">Определение глубины промерзания</span>
-</h2>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Согласно п. 6.2.4 СП 32.13330.2018 [3] отметку минимальной глубины заложения лотка трубопровода допускается принимать выше отметки глубины проникания в грунт нулевой температуры на 0,3 м (при диаметре трубы до 500 мм).
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Глубину заложения выпуска h<sub>1</sub>, м, внутренней бытовой канализации (до низа трубы) определим по формуле:
-    </span>
-</p>
-
-<p class="mso-heading">
-    <span class="text-content">
-        h<sub>1</sub> = h<sub>2</sub> - 0,3 = <span id="h2-1"></span> - 0.3 = <span id="h1"></span> м (4.3)
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        где h<sub>2</sub> – глубина промерзания грунта, м (принимаем равной <span id="h2-2"></span> м по заданию).
-    </span>
-</p>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-
-<h1 class="chapter-heading">
-    <a name="_Toc211027154" class="chapter-anchor">
-        <span class="chapter-number">5.</span>
-    </a>
-    <span class="chapter-title">ЗАКЛЮЧЕНИЕ</span>
-</h1>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Материал, изложенный курсовом проекте, соответствует учебной программе курса «Водоснабжение и водоотведение».
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        В курсовом проекте рассмотрен и проработан обширный круг теоретических и практических вопросов, которые должны изучать студенты для получения квалификации инженера по специальности ВиВ».
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Выполнение этого курсового проекта позволяет последовательно изучить внутренние санитарно-технические системы холодного водоснабжения и канализации.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        По каждой системе изучены и применены на практике материалы, позволяющие производить расчеты, проектирование, а так же строительства и дальнейшей эксплуатации раcчитываемого объекта.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        Все расчеты произведены в соответствии с современными нормами и правилами.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        В конструкциях систем применены новейшие строительные материалы, что позволяет максимально приблизить расчеты к реальной проектной работе инженера-проектировщика.
-    </span>
-</p>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-
-<h1 class="chapter-heading">
-    <a name="_Toc211027155" class="chapter-anchor">
-        <span class="chapter-title">БИБЛИОГРАФИЧЕСКИЙ СПИСОК</span>
-    </a>
-</h1>
-
-<p class="mso-normal">
-    <span class="text-content">
-        1.	СП 30.13330.2020 Свод правил. Внутренний водопровод и канализация зданий. Актуализированная редакция СНиП 2.04.01-85*.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        2.	СП 31.13330.2021. Свод правил. Водоснабжение. Наружные сети и сооружения. Актуализированная редакция СНиП 2.04.02-84*.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        3.	СП 32.13330.2018. Свод правил. Канализация. Наружные сети и сооружения. Актуализированная редакция СНиП 2.04.03-85.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        4.	СП 73.13330.2016. Свод правил. Внутренние санитарно-технические системы зданий.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        5.	Шевелев Ф.А., Шевелев А.Ф. Таблицы для гидравлического расчета водопроводных труб: справ. пособие – 10-е изд., испр. – М.: БАСТЕТ, 2014.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        6.	Лукиных А.А., Лукиных Н.А. Таблицы для гидравлического расчета канализационных сетей и дюкеров по формуле Н.Н. Павловского. –М.: Стройиздат, 1974.– 156 c.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        7.	Викулин П.Д., Викулина В.Б. Гидравлика систем водоснабжения и водоотведения: учебник для студентов вузов, обучающихся по программе бакалавриата по направлению 270800 «Строительство» (профиль «Водоснабжение и водоотведение») – М.: МГСУ, 2014. – 249 с.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        8.	Лямаев, Б. Ф. Системы водоснабжения и водоотведения зданий: учебное пособие / Б. Ф. Лямаев, В. И. Кириленко, В. А. Нелюбов. — 2-е изд. — Санкт-Петербург: Политехника, 2020. — 305 c.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        9.	Зятина, В. И. Оборудование и материалы систем водоснабжения и водоотведения: учебно-методическое пособие для студентов направления подготовки 08.03.01. «Строительство» профиль «Водоснабжение и водоотведение» всех форм обучения / В. И. Зятина, В. И. Лесной.
-    </span>
-</p>
-
-<p class="mso-normal">
-    <span class="text-content">
-        10.	 Справочник проектировщика ч. 2 «Водопровод и канализация» под редакцией Староверова И.Г. и Шиллера Ю.И.. – Москва, Стройиздат 1990 г.
-    </span>
-</p>
-
-<!--new part 30.11-->
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-
-<p class="mso-heading">
-    <span class="text-content">
-        Таблица А.3 «Расчет вертикальных трубопроводов»
-    </span>
-</p>
-
-<div class="table-container">
-    <table>
-        <tr>
-            <td>N<sub>уч.</sub></td>
-            <td>N<sub>пр</sub></td>
-            <td>P<sub>сек</sub><sup>B0</sup></td>
-            <td>NP</td>
-            <td>α</td>
-            <td>q<sub>сек</sub><sup>B0</sup></td>
-            <td>q<sup>К1</sup> л/с</td>
-            <td>q<sub>сек</sub><sup>K1</sup></td>
-            <td>d<sub>ст</sub></td>
-            <td>Угол</td>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>2</td>
+            <td>Кран в ванной</td>
+            <td>0,25</td>
+            <td>0,18</td>
+            <td>0,18</td>
+            <td>0,8</td>
             <td>3</td>
-            <td>4</td>
-            <td>5</td>
-            <td>6</td>
-            <td>7</td>
-            <td>8</td>
-            <td>9</td>
-            <td>10</td>
         </tr>
         <tr>
-            <td>К1-1</td>
-            <td><span id="n-input-table2"></span></td>
-            <td><span id="pSB0-table2"></span></td>
-            <td><span id="np-table2"></span></td>
-            <td><span id="a-table2"></span></td>
-            <td><span id="qSB0-table2"></span></td>
-            <td>1.6</td>
-            <td><span id="qSK1-table2"></span></td>
-            <td>100</td>
-            <td>45</td>
+            <td>Кран умывальника</td>
+            <td>0,12</td>
+            <td>0,09</td>
+            <td>0,09</td>
+            <td>0,15</td>
+            <td>2</td>
         </tr>
+        <tr>
+            <td>Кран мойки</td>
+            <td>0,12</td>
+            <td>0,09</td>
+            <td>0,09</td>
+            <td>0,6</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Унитаз со смывным бачком</td>
+            <td>0,1</td>
+            <td>0,1</td>
+            <td>-</td>
+            <td>1,6</td>
+            <td>2</td>
+        </tr>
+        </tbody>
     </table>
 </div>
 
-<p class="mso-heading">
+<p class="mso-normal">
     <span class="text-content">
-        Таблица А.4 «Расчет горизонтальных трубопроводов»
+        2. По формулам СНиП подсчитываются вероятности действия приборов и расчётные расходы:
     </span>
 </p>
 
+<p class="mso-normal">
+    <span class="text-content">
+        – при организации холодного водоснабжения на всех участках кроме последнего 15-16
+    </span>
+</p>
+
+<div class = "mso-heading">
+    <div id="hiddenFormulaPhol"></div>
+    <div id="formulaPhol" style="text-indent: 1.25cm;">*формула*</div>
+    <canvas id="canvasPhol" style="display: none; text-indent: 1.25cm;"></canvas>
+</div>
+
+<div class = "mso-heading">
+    <div id="hiddenFormulaQrhol"></div>
+    <div id="formulaQrhol" style="text-indent: 1.25cm;">*формула*</div>
+    <canvas id="canvasQrhol" style="display: none; text-indent: 1.25cm;"></canvas>
+</div>
+
+<p class="mso-normal">
+    <span class="text-content">
+        – при организации централизованного горячего водоснабжения (для участка 16-17)
+    </span>
+</p>
+
+<div class = "mso-heading">
+    <div id="hiddenFormulaPob"></div>
+    <div id="formulaPob" style="text-indent: 1.25cm;">*формула*</div>
+    <canvas id="canvasPob" style="display: none; text-indent: 1.25cm;"></canvas>
+</div>
+
+<div class = "mso-heading">
+    <div id="hiddenFormulaQrob"></div>
+    <div id="formulaQrob" style="text-indent: 1.25cm;">*формула*</div>
+    <canvas id="canvasQrob" style="display: none; text-indent: 1.25cm;"></canvas>
+</div>
+
+<p class="mso-normal">
+    <span class="text-content">
+        где Q<sub>ч</sub><sup>хол</sup> и Q<sub>ч</sub><sup>общ</sup> – часовые расходы (л/ч) соответственно при организации холодного водоснабжения и централизованного горячего; Q<sub>ч</sub><sup>хол</sup> для зданий этажностью до 12 этажей принимается равным 5,6 л/ч, а Q<sub>ч</sub><sup>общ</sup> = 15,6 л/ч;
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        U – количество жителей, проживающих в здании, человек.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Количество жителей определяется следующим образом.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Согласно п. 6 задания средняя заселенность квартиры <span id="data-population-text1"></span> человек. На первом этаже <span id="data-num-apartments-text1"></span> квартир (по числу санитарно-технических кабин). Тогда всего в <span id="data-num-floors-text3"></span>-этажном доме <span id="data-num-apartments-text2"></span>×<span id="data-num-floors-text4"></span> = <span id="data-all-apart-sum-text1"></span> квартир. Отсюда количество жителей U = <span id="data-all-apart-sum-text2"></span>×<span id="data-population-text2"></span> = <span id="data-new-U"></span> человек.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Количество сантехнических приборов N в здании рассчитывается аналогичным образом, считая, что в санитарно-технической кабине <span id="data-num-devices-text1"></span> прибора: N = <span id="data-num-apartments-text3"></span> × <span id="data-num-devices-text2"></span> × <span id="data-num-floors-text5"></span> = <span id="data-new-N"></span> приборов.
+    </span>
+</p>
+
+<div class = "mso-heading">
+    <div id="hiddenFormulaPholC"></div>
+    <div id="formulaPholC" style="text-indent: 1.25cm;">*формула*</div>
+    <canvas id="canvasPholC" style="display: none; text-indent: 1.25cm;"></canvas>
+</div>
+
+<div class = "mso-heading">
+    <div id="hiddenFormulaPobC"></div>
+    <div id="formulaPobC" style="text-indent: 1.25cm;">*формула*</div>
+    <canvas id="canvasPobC" style="display: none; text-indent: 1.25cm;"></canvas>
+</div>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Для определения значений коэффициентов α<sub>хол</sub> и α<sub>общ</sub> сначала подсчитываются произведения Р<sub>хол</sub> * N = <span id="data-Phol-N"></span> и Р<sub>общ</sub> * N = <span id="data-Pob-N"></span>, а затем по таблице  П.1.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Приложения Б находятся α<sub>хол</sub> = <span id="data-a-hol-1"></span> и α<sub>общ</sub> = <span id="data-a-ob-1"></span>.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Величины расходов для всего здания составят:
+    </span>
+</p>
+
+<p class="mso-heading">
+    <span class="text-content">
+        q<sub>расч</sub><sup>хол</sup> = 5 ⋅ q<sub>о</sub><sup>хол</sup> ⋅ α<sub>хол</sub> = 5 ⋅ 0,18 ⋅ <span id="data-a-hol-2"></span> = <span id="data-q-hol"></span> л/с.
+    </span>
+</p>
+
+<p class="mso-heading">
+    <span class="text-content">
+        q<sub>расч</sub><sup>общ</sup> = 5 ⋅ q<sub>о</sub><sup>общ</sup> ⋅ α<sub>общ</sub> = 5 ⋅ 0,25 ⋅ <span id="data-a-ob-2"></span> = <span id="data-q-ob"></span> л/с.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        3. Составляется сводная таблица 1.2 гидравлического расчёта с определением значений скоростей и потерь напора на каждом из 15 участков водопроводной сети по диктующему направлению.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Для нахождения величин скорости и единичных потерь напора (на 1 м длины трубопровода) по расходу на соответствующем диаметре, например, 0,2133 л/с и диаметра 25 мм (участок 3-4) находят на пересечении значения скорости и потерь напора. Если данного расхода в таблице нет, то принимают средние значения с помощью интерполяции, соответствующие 0,2133 л/с между двумя крайними значениями, имеющихся в таблице, чему соответствует скорость 0,56 м/с и единичные потери напора 1000i = 434
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Потери напора по всей длине диктующего направления определяются путем построчного сложения величин потерь напора на участках (последний столбец): Н<sub>дл</sub> = <span id="pressure-losses-1"></span> (м).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Потери напора местные сопротивления принимаются равными 20% от потерь по длине, т.е. Н<sub>м</sub> = 0,2 × Н<sub>дл</sub> = <span id="N-m"></span> (м).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Суммарные потери напора составляют:
+    </span>
+</p>
+
+<p class="mso-heading">
+    <span class="text-content">
+        Σ Н = Н<sub>дл</sub> + Н<sub>м</sub> = <span id="N-sum-1"></span> (м).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        4. Определяется требуемый напор Н<sub>треб</sub> в системе внутреннего водопровода:
+    </span>
+</p>
+
+<p class="mso-heading">
+    <span class="text-content">
+        Н<sub>треб</sub> = Н<sub>геом</sub> + Н<sub>своб</sub> + Σ Н + Н<sub>вод</sub>
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        где Н<sub>геом</sub> – геометрическая высота подъёма воды, т.е. разница отметок пола последнего этажа и люка КГВ; для рассматриваемого примера:
+    </span>
+</p>
+
+<p class="mso-heading">
+    <span class="text-content">
+        Н<sub>геом</sub> = <span id="data-mark-lf-text2"></span> – <span id="c"></span> = <span id="data-h-geom-1"></span> (м),
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Н<sub>своб</sub> – свободный напор у диктующего прибора (для крана умывальника 2 м, см. таблицу 1.1),
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Σ Н – суммарные потери напора, м; для рассматриваемого примера 4,31 (м),
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Н<sub>вод</sub> – потери напора в водомере соответствующего калибра, м
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Н<sub>вод</sub> = S×q² (S – гидравлическое сопротивление водомера, q – расчётный расход на последнем участке, т.е. на вводе в ЦТП).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Подбор водомера производится следующим образом. По таблице СНиП назначается предварительный калибр (внутренний диаметр) водомера 50 мм с соответствующим значением S = 0,011. При пропуске расчётного расхода q = <span id="q-i-1"></span> л/с или <span id="q-i-2"></span> × 3,6 = <span id="q-1"></span> м³/ч потери напора в водомере составят:
+    </span>
+</p>
+
+<p class="mso-heading">
+    <span class="text-content">
+       Н<sub>вод</sub> = S × q² = 0,011 × <span id="q-2"></span> = <span id="hVod-1"></span> (м).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Согласно СНиП потери напора в водомере не должны превышать 1,0 м. Таким образом, водомер калибром 50 мм удовлетворяет условиям проектирования.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Величина требуемого напора составляет:
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+         Н<sub>треб</sub> = Н<sub>геом</sub> + Н<sub>своб</sub> + Σ Н + Н<sub>вод</sub> = <span id="data-h-geom-2"></span> + 2 + <span id="N-sum-2"></span> + <span id="hVod-2"></span> = <span id="hTreb-1"></span> (м)
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Для определения потребности в установке насоса в системе водоснабжения величину требуемого напора сравнивают с гарантийным давлением Н<sub>гар</sub> Согласно исходным данным Н<sub>гар</sub> = <span id="hGar-1"></span> м вод. ст.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Тогда Н<sub>нас</sub> = Н<sub>треб</sub> – Н<sub>гар</sub> = <span id="hTreb-2"></span> – <span id="hGar-2"></span> = <span id="hNas-1"></span> (м)
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Таким образом, необходимо подобрать насос с давлением Н<sub>нас</sub> > <span id="hNas-2"></span> (м) и подачей q > <span id="q-3"></span> м³/ ч.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Подбор насоса осуществляется по каталогу. Для рассматриваемого примера принимается насос марки 1,5 К-8/19б (мощностью 1,1 кВт), обеспечивающие напор 11,4 м водяного столба при подаче 9 м³ / ч (Таблица П.4. Приложения А).
+    </span>
+</p>
+
+<div class="content-container">
+    <h1 class="chapter-heading">
+        <a name="_Toc211027135" class="chapter-anchor">
+            <span class="chapter-number">2.</span>
+        </a>
+        <span class="chapter-title"> Проектирование систему внутридомовой и дворовой системы водоотведения</span>
+    </h1>
+
+    <div class="subchapter-container">
+        <h2 class="subchapter-heading">
+            <a name="_Toc211027136" class="chapter-anchor">
+                <span class="chapter-number">2.1</span>
+            </a>
+            <span class="chapter-title"> Решение схемы водоотведения объекта</span>
+        </h2>
+    </div>
+</div>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Генплан (М 1:500). На плане участка изображается самотечная водоотводящая сеть, которая включает канализационные выпуски из здания, дворовую сеть из керамических труб диаметром 150 мм, смотровые колодцы КК1-1 и КК1-2, поворотный колодец, контрольный КК и колодец городской канализации КГК. Дворовая водоотводящая сеть с установленными на ней колодцами должна прокладываться на расстоянии не менее 3 м от фундамента здания и других параллельных коммуникаций. Контрольный колодец устанавливается в 2 м от красной линии застройки со стороны двора.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        План первого этажа. На плане первого этажа изображаются проекции водоотводящих стояков диаметром 100 мм с их нумерацией (СтК1-1, СтК1-2 и т.д.) и отводящие трубопроводы (диаметром 50 мм).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        На плане подвала изображаются проекции водоотводящих стояков, трубопроводы выпусков с прочистками вблизи наружных стен здания. Диаметр выпуска принимается равным диаметру стояка (100 мм), если выпуск обслуживает один стояк. При двух и более стояков диаметр выпуска принимается равным 150 мм.
+    </span>
+</p>
+
+<div class="subchapter-container">
+    <h2 class="subchapter-heading">
+        <a name="_Toc211027137" class="chapter-anchor">
+            <span class="chapter-number">2.2</span>
+        </a>
+        <span class="chapter-title"> Построение аксонометрической схемы внутреннего водоотведения, гидравлический расчет водоотводящих сетей и построение продольного профиля дворовой водоотводящей сети</span>
+    </h2>
+</div>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Аксонометрическая схема внутреннего водоотведения представляется одним стояком, например, СтК1-1, выпуском и колодцем дворовой сети. На аксонометрической схеме изображаются: приёмники сточных вод с гидравлическими затворами, водоотводящие трубопроводы, фасонные части (ревизии, колена, тройники, крестовины и т.д.), трубопровод вытяжки, а также соответствующий колодец дворовой канализации (например, КК1-1) с отметками люка и лотка трубопровода. На выпуске проставляются отметки поворота и указывается величина уклона в сторону колодца.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Гидравлический расчёт дворовой сети производится параллельно с построением продольного профиля. Сеть разбивается на участки, которые ограничиваются колодцами. Для рассматриваемого примера выделено 5 расчётных участков по трассе дворовой канализации от КК1-1 до КГК.
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Условия проектирования:
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        – скорость течения сточной воды v > 0,7 м/с,
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        – наполнение h/d принимается в диапазоне 0,2 – 0,6,
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        – трубы керамические диаметром 150 мм,
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        – глубина заложения лотка в первом колодце определяется по формуле h<sub>1</sub> = h<sub>пром</sub> – 0,3 (м).
+    </span>
+</p>
+
+
+<p class="mso-normal">
+    <span class="text-content">
+        В примере глубина заложения лотка составляет h<sub>1</sub> = <span id="hInput-1"></span> - 0,3 = <span id="h-1"></span> (м).
+    </span>
+</p>
+
+<p class="mso-normal">
+    <span class="text-content">
+        Данные по гидравлическому расчёту дворовой водоотводящей сети помещаются в сводную таблицу 2.1.
+    </span>
+</p>
 
 <script src="script.js"></script>
 </body>

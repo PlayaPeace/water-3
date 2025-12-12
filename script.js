@@ -1,741 +1,408 @@
 'use strict';
 
-let numBuildings;
-let numSections;
+//inputs
 let numFloors;
 let floorHeight;
 let population;
 let numDevices;
 let numApartments;
-let qDB0Input;
-let qDB1Input;
-let lInput;
-let hIlInput;
-let hGInput;
-let dInput;
-let numResidents1;
-let numDevices1;
-//new part 25.11
-let h2Input;
-//new part 30.11
-let nInput;
 
-let h1;
-let h2;
+let markInput;
+let exceedingInput;
+let floorThicknessInput;
+let basementHeightInput;
+let pressureLosses;
+let diameterInput;
+let qInput;
+let hGar;
+let hInput;
 
+//calculates
+let markFirstFloor;
+let markLastFloor;
+let markBasement;
+let newU;
+let newN;
+let hVod;
 let hGeom;
-let hSSum;
-let hTr
-let hL;
-let qSMax1;
+let nSum;
+let hTreb;
+let hNas;
 
-let Htr;
-let Hnijt;
-
-let U;
-let Nb0;
-let Nb1;
-let qb0;
-let qb1;
-let Psb0;
-let Psb1;
-let NP1;
-let NP2;
-let qb0s;
-let qb1s;
-let NP3;
-let NP4;
-let Phb0;
-let Phb1;
-let qb0h;
-let qb1h;
-
-let formulaHtrResult;
-let formulaHnijtResult;
 let hiddenFormulaCont;
 let formulaCont;
 let canvasCont;
-
-let sumHtr = document.querySelector('[data-sum-Htr]');
 
 let inputs = document.querySelectorAll('input');
 for (let elem = 0; elem < inputs.length; elem++){
     inputs[elem].addEventListener('keydown', function (event) {
         if (event.key === 'Enter') {
 
-            if (this.hasAttribute('data-num-buildings')) {
-                numBuildings = this.value;
-                allValue('[data-num-buildings]', numBuildings);
-
-                //30.11 add
-                let element = document.getElementById('data-num-buildings');
-                if (element) element.textContent = numBuildings;
-            }
-
-            if (this.hasAttribute('data-num-sections')) {
-                numSections = this.value;
-                allValue('[data-num-sections]', numSections);
-
-                //30.11 add
-                let element = document.getElementById('data-num-sections');
-                if (element) element.textContent = numSections;
-            }
-
             if (this.hasAttribute('data-num-floors')) {
                 numFloors = this.value;
                 allValue('[data-num-floors]', numFloors);
 
-                //30.11 add
-                let element = document.getElementById('data-num-floors');
-                if (element) element.textContent = numFloors;
+                let text = document.getElementById('data-num-floors-text1');
+                if (text) text.textContent = numFloors;
+
+                text = document.getElementById('data-num-floors-text2');
+                if (text) text.textContent = numFloors;
+
+                text = document.getElementById('data-num-floors-text3');
+                if (text) text.textContent = numFloors;
+
+                text = document.getElementById('data-num-floors-text4');
+                if (text) text.textContent = numFloors;
+
+                text = document.getElementById('data-num-floors-text5');
+                if (text) text.textContent = numFloors;
             }
 
             if (this.hasAttribute('data-floor-height')) {
                 floorHeight = this.value;
                 allValue('[data-floor-height]', floorHeight);
+
+                let text = document.getElementById('data-floor-height-text1');
+                if (text) text.textContent = floorHeight;
+
+                text = document.getElementById('data-floor-height-text2');
+                if (text) text.textContent = floorHeight;
             }
 
             if (this.hasAttribute('data-population')) {
                 population = this.value;
                 allValue('[data-population]', population);
 
-                //30.11 add
-                let element = document.getElementById('data-population');
-                if (element) element.textContent = population;
+                let text = document.getElementById('data-population-text1');
+                if (text) text.textContent = population;
+
+                text = document.getElementById('data-population-text2');
+                if (text) text.textContent = population;
             }
 
             if (this.hasAttribute('data-num-devices')) {
                 numDevices = this.value;
                 allValue('[data-num-devices]', numDevices);
+
+                let text = document.getElementById('data-num-devices-text1');
+                if (text) text.textContent = numDevices;
+
+                text = document.getElementById('data-num-devices-text2');
+                if (text) text.textContent = numDevices;
             }
 
             if (this.hasAttribute('data-num-apartments')) {
                 numApartments = this.value;
                 allValue('[data-num-apartments]', numApartments);
 
-                //30.11 add
-                let element = document.getElementById('data-num-apartments');
-                if (element) element.textContent = numApartments;
+                let text = document.getElementById('data-num-apartments-text1');
+                if (text) text.textContent = numApartments;
+
+                text = document.getElementById('data-num-apartments-text2');
+                if (text) text.textContent = numApartments;
+
+                text = document.getElementById('data-num-apartments-text3');
+                if (text) text.textContent = numApartments;
             }
 
-            if (this.hasAttribute('data-qDB0-input')) {
-                qDB0Input = this.value;
-                qDB1Input = Number(qDB0Input) - 70;
-                allValue('[data-qDB0-input]', qDB0Input);
+            if (this.hasAttribute('data-mark-input')) {
+                markInput = this.value;
+                allValue('[data-mark-input]', markInput);
+
+                let text = document.getElementById('data-mark-input-text');
+                if (text) text.textContent = markInput;
             }
 
-            if (this.hasAttribute('data-l-input')) {
-                lInput = this.value;
-                allValue('[data-l-input]', lInput);
+            if (this.hasAttribute('data-exceeding-input')) {
+                exceedingInput = this.value;
+                allValue('[data-exceeding-input]', exceedingInput);
 
-                let element = document.getElementById('l-text');
-                if (element) element.textContent = lInput;
+                let text = document.getElementById('data-exceeding-input-text1');
+                if (text) text.textContent = exceedingInput;
+
+                text = document.getElementById('data-exceeding-input-text2');
+                if (text) text.textContent = exceedingInput;
             }
 
-            if (this.hasAttribute('data-hIl-input')) {
-                hIlInput = this.value;
-                allValue('[data-hIl-input]', hIlInput);
+            if (this.hasAttribute('data-floor-thickness-input')) {
+                floorThicknessInput = this.value;
+                allValue('[data-floor-thickness-input]', floorThicknessInput);
 
-                let element = document.getElementById('h-il-input');
-                if (element) element.textContent = hIlInput;
+                let text = document.getElementById('data-floor-thickness-text1');
+                if (text) text.textContent = floorThicknessInput;
+
+                text = document.getElementById('data-floor-thickness-text2');
+                if (text) text.textContent = floorThicknessInput;
+
+                text = document.getElementById('data-floor-thickness-text3');
+                if (text) text.textContent = floorThicknessInput;
+
+                text = document.getElementById('data-floor-thickness-text4');
+                if (text) text.textContent = floorThicknessInput;
             }
 
-            if (this.hasAttribute('data-hG-input')) {
-                hGInput = this.value;
-                allValue('[data-hG-input]', hGInput);
+            if (this.hasAttribute('data-basement-height-input')) {
+                basementHeightInput = this.value;
+                allValue('[data-basement-height-input]', basementHeightInput);
 
-                let element = document.getElementById('h-g-text');
-                if (element) element.textContent = hGInput;
-            }
+                let text = document.getElementById('data-basement-height-text1');
+                if (text) text.textContent = basementHeightInput;
 
-            if (this.hasAttribute('data-d-input')) {
-                dInput = this.value;
-                allValue('[data-d-input]', dInput);
-
-                let element = document.getElementById('d-input-text');
-                if (element) element.textContent = dInput;
-            }
-
-            if (this.hasAttribute('data-numResidents1-input')) {
-                numResidents1 = this.value;
-                allValue('[data-numResidents1-input]', numResidents1);
-            }
-
-            if (this.hasAttribute('data-numDevices1-input')) {
-                numDevices1 = this.value;
-                allValue('[data-numDevices1-input]', numDevices1);
-            }
-
-            //new part 30.11
-            if (this.hasAttribute('data-n-input')) {
-                nInput = this.value;
-                allValue('[data-n-input]', nInput);
-
-                let text = document.getElementById('n-input-table2');
-                if (text) text.textContent = nInput;
-            }
-
-            //new part 25.11
-            if (this.hasAttribute('data-h2-input')) {
-                h2Input = this.value;
-                allValue('[data-h2-input]', h2Input);
-
-                let text = document.getElementById('h2-1');
-                if (text) text.textContent = h2Input;
-
-                text = document.getElementById('h2-2');
-                if (text) text.textContent = h2Input;
-            }
-
-            //new part 25.11
-            if (h2Input) {
-                let h1 = h2Input - 0.3;
-                h1 = Number(h1.toFixed(3));
-
-                let text = document.getElementById('h1');
-                if (text) text.textContent = h1;
-            }
-
-            if (numResidents1 && numDevices1 && Nb0) {
-                let p = 5.1*numResidents1/0.2/3600/Nb0;
-                p = Number(p.toFixed(3));
-                qSMax1 = Number((findAlphaByNP(p * Nb0)).toFixed(4));
-
-                let result = findDQS(Number(qSMax1));
-                let resultText = result.s + " * " + qSMax1 + "² = " + Number((Number(qSMax1)**2 * result.s).toFixed(2));
-                h1 = Number((Number(qSMax1)**2 * result.s).toFixed(2));
-                const text = document.getElementById('h-text');
-                if (text) text.textContent = resultText;
+                text = document.getElementById('data-basement-height-text2');
+                if (text) text.textContent = basementHeightInput;
 
             }
 
-            if (numFloors) {
-                Htr = 10+4*(numFloors-1);
-                formulaHtrResult = `H_{\\text{тр}} = 10+4*(${numFloors}-1) = ${Htr} м (3.1)`;
-                hiddenFormulaCont = 'hiddenFormulaHtr';
-                formulaCont='formulaHtr';
-                canvasCont='canvasHtr';
-                calculate(formulaHtrResult, hiddenFormulaCont,formulaCont,canvasCont);
+            if (this.hasAttribute('data-pressure-losses-input')) {
+                pressureLosses = this.value;
+                allValue('[data-pressure-losses-input]', pressureLosses);
+
+                let element = document.getElementById('pressure-losses-1');
+                if (element) element.textContent = pressureLosses;
+
+                let nM = Number((pressureLosses*0.2).toFixed(3))
+                element = document.getElementById('N-m');
+                if (element) element.textContent = nM;
+
+                nSum = Number(pressureLosses) + nM
+                element = document.getElementById('N-sum-1');
+                if (element) element.textContent = nSum;
+
+                element = document.getElementById('N-sum-2');
+                if (element) element.textContent = nSum;
             }
 
-            if (numFloors && floorHeight) {
-                Hnijt = 2+floorHeight*(numFloors-1);
-                Hnijt = Number(Hnijt.toFixed(1));
-                formulaHnijtResult = `H_{\\text{ниж.т.}} = 2+${floorHeight}*(${numFloors}-1) = ${Hnijt} {\\text{м.вод.столба}}`;
-                hiddenFormulaCont = 'hiddenFormulaHnijt';
-                formulaCont='formulaHnijt';
-                canvasCont='canvasHnijt';
-                calculate(formulaHnijtResult, hiddenFormulaCont,formulaCont,canvasCont);
+            if (this.hasAttribute('data-diameter-input')) {
+                diameterInput = this.value;
+                allValue('[data-diameter-input]', diameterInput);
 
-                hGeom = Number(numFloors) * Number(floorHeight) + 0.8;
-                let element = document.getElementById('h-geom');
-                if (element) element.textContent = Number(hGeom.toFixed(1));
+                let element = document.getElementById('diameter-input-1');
+                if (element) element.textContent = diameterInput;
             }
 
-            if (numBuildings && numSections && numFloors && numApartments && population && qDB0Input && qDB1Input) {
-                U = parseFloat(numBuildings) * parseFloat(numSections) * parseFloat(numFloors) * parseFloat(numApartments) * parseFloat(population);
-                U = Number(U.toFixed(2));
-                let uCalculate = numBuildings + " * " + numSections + " * " + numFloors + " * " + numApartments + " * " + population + " = " + U;
-                allValue('[u-calculate]', uCalculate)
-                U = Math.ceil(U);
-                allValue('[u]', U.toString() + " чел")
-                allValue('[u-3]', U.toString() + " чел. (количество водопотребителей)")
+            if (this.hasAttribute('data-q-input')) {
+                qInput = this.value;
+                allValue('[data-q-input]', qInput);
 
-                qb0 = Number(qDB0Input)*U/1000;
-                qb0 = Number(qb0.toFixed(2)); //to fixed
-                qb1 = Number(qDB1Input)*U/1000;
-                qb1 = Number(qb1.toFixed(2)); //to fixed
+                let element = document.getElementById('q-i-1');
+                if (element) element.textContent = qInput;
+
+                element = document.getElementById('q-i-2');
+                if (element) element.textContent = qInput;
+
+                let q = qInput * 3.6;
+                q = Number(q.toFixed(4));
+                element = document.getElementById('q-1');
+                if (element) element.textContent = q;
+                element = document.getElementById('q-2');
+                if (element) element.textContent = q;
+                element = document.getElementById('q-3');
+                if (element) element.textContent = q;
+
+
+                hVod = 0.011 * q**2;
+                hVod = Number(hVod.toFixed(3));
+
+                element = document.getElementById('hVod-1');
+                if (element) element.textContent = hVod;
+
+                element = document.getElementById('hVod-2');
+                if (element) element.textContent = hVod;
             }
 
-            if (U && qb0 && qDB0Input) {
-                let formulaQb0Text = `q^{\\text{b0}}_{\\text{сут}} = \\frac{q^{\\text{B0}}_{\\text{сут}} * U}{1000} = \\frac{${qDB0Input} * ${U}}{1000} = ${qb0} \\frac{\\text{м³}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQb0';
-                formulaCont='formulaQb0';
-                canvasCont='canvasQb0';
-                calculate(formulaQb0Text, hiddenFormulaCont,formulaCont,canvasCont);
+            if (this.hasAttribute('data-h-gar')) {
+                hGar = this.value;
+                allValue('[data-h-gar]', hGar);
 
-                let qB0mh = Number((qb0/24).toFixed(2));
-                let formulaQB0mhText = `q^{\\text{B0}}_{\\text{ср час}} = \\frac{${qb0}}{24} = ${qB0mh} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQB0mh';
-                formulaCont='formulaQB0mh';
-                canvasCont='canvasQB0mh';
-                calculate(formulaQB0mhText, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('hGar-1');
+                if (text) text.textContent = hGar;
 
-                // let element = document.getElementById('d-text2');
-                // if (element) element.textContent = result.d;
-                // element = document.getElementById('d-text3');
-                // if (element) element.textContent = result.d;
-
-                const Qb0mhTableElement = document.getElementById('Qb0mh-table');
-                if (Qb0mhTableElement) Qb0mhTableElement.textContent = qB0mh.toString();
-                allValue('Qb0mh-table', qB0mh);
-
-                const tableElement = document.getElementById('Qb0mh-text');
-                if (tableElement) tableElement.textContent = qB0mh.toString();
-                allValue('Qb0mh-text', qB0mh);
-
-                const Qb0dTableElement = document.getElementById('Qb0d-table');
-                if (Qb0dTableElement) Qb0dTableElement.textContent = qb0;
-                allValue('Qb0d-table', qb0);
+                text = document.getElementById('hGar-2');
+                if (text) text.textContent = hGar;
             }
 
-            if (qDB0Input && qDB1Input) {
-                let formulaQdB0Text = `q_{\\text{сут}}^{\\text{B0}} = ${qDB0Input} \\frac{\\text{л}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQdB0';
-                formulaCont='formulaQdB0';
-                canvasCont='canvasQdB0';
-                calculate(formulaQdB0Text, hiddenFormulaCont,formulaCont,canvasCont);
+            if (this.hasAttribute('data-h-input')) {
+                hInput = this.value;
+                allValue('[data-h-input]', hInput);
 
-                let formulaQdB1Text = `q_{\\text{сут}}^{\\text{B1}} = ${qDB0Input} - 70 = ${qDB1Input} \\frac{\\text{л}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQdB1';
-                formulaCont='formulaQdB1';
-                canvasCont='canvasQdB1';
-                calculate(formulaQdB1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('hInput-1');
+                if (text) text.textContent = hInput;
 
+                let h = Number((hInput - 0.3).toFixed(1));
+                text = document.getElementById('h-1');
+                if (text) text.textContent = h;
             }
 
-            if(U && qb1 && qDB1Input) {
-                let formulaQb1Text = `q^{\\text{b1}}_{\\text{сут}} = \\frac{q^{\\text{B1}}_{\\text{сут}} * U}{1000} = \\frac{${qDB1Input} * ${U}}{1000} = ${qb1} \\frac{\\text{м³}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQb1';
-                formulaCont='formulaQb1';
-                canvasCont='canvasQb1';
-                calculate(formulaQb1Text, hiddenFormulaCont,formulaCont,canvasCont);
+            if (markInput && exceedingInput) {
+                markFirstFloor = Number(markInput) + Number(exceedingInput);
+                markFirstFloor = Number(markFirstFloor.toFixed(1));
 
-                let qB1mh = Number((qb1/24).toFixed(2));
-                let formulaQB1mhText = `q^{\\text{B1}}_{\\text{ср час}} = \\frac{${qb1}}{24} = ${qB1mh} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQB1mh';
-                formulaCont='formulaQB1mh';
-                canvasCont='canvasQB1mh';
-                calculate(formulaQB1mhText, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('data-mark-ff-text1');
+                if (text) text.textContent = markFirstFloor;
 
-                const Qb1mhTableElement = document.getElementById('Qb1mh-table');
-                if (Qb1mhTableElement) Qb1mhTableElement.textContent = qB1mh.toString();
-                allValue('Qb1mh-table', qB1mh);
+                text = document.getElementById('data-mark-ff-text2');
+                if (text) text.textContent = markFirstFloor;
 
-                const Qb1dTableElement = document.getElementById('Qb1d-table');
-                if (Qb1dTableElement) Qb1dTableElement.textContent = qb1;
-                allValue('Qb1d-table', qb1);
+                text = document.getElementById('data-mark-ff-text3');
+                if (text) text.textContent = markFirstFloor;
             }
 
-            if (numSections && numFloors && numDevices && numApartments && numBuildings) {
-                Nb0 = parseFloat(numSections) * parseFloat(numFloors) * parseFloat(numDevices) * parseFloat(numApartments) * parseFloat(numBuildings);
-                Nb0 = Math.ceil(Nb0)
-                Nb1 = parseFloat(numSections) * parseFloat(numFloors) * parseFloat(numDevices) * parseFloat(numApartments) * parseFloat(numBuildings);
-                Nb1 = Math.ceil(Nb1)
-                let Nb0Calculate = numSections + " * " + numFloors + " * " + numDevices + " * " + numApartments + " * " + numBuildings + " = " + Nb0;
-                let Nb1Calculate = numSections + " * " + numFloors + " * " + numDevices + " * " + numApartments + " * " + numBuildings + " = " + Nb1;
-                allValue('[Nb0-calculate]', Nb0Calculate + " шт")
-                allValue('[Nb1-calculate]', Nb1Calculate + " шт")
+            if (markFirstFloor && floorHeight && floorThicknessInput && numFloors) {
+                markLastFloor = Number(markFirstFloor) + (Number(floorHeight) + Number(floorThicknessInput)) * Number(numFloors);
+                markLastFloor = Number(markLastFloor.toFixed(1));
+
+                let text = document.getElementById('data-mark-lf-text1');
+                if (text) text.textContent = markLastFloor;
+
+                text = document.getElementById('data-mark-lf-text2');
+                if (text) text.textContent = markLastFloor;
             }
 
-            if (U && Nb0) {
-                Psb0 = (11.6*U)/(3600*Nb0*0.3);
-                Psb0 = Number(Psb0.toFixed(6));
-                let Pb0Calculate = "(11.6 * " + U + `)/(3600*${Nb0}*0.3) = ` + Psb0;
-                allValue('[Pb0-calculate]', Pb0Calculate);
+            if (markFirstFloor && floorThicknessInput && basementHeightInput) {
+                markBasement = Number(markFirstFloor) - Number(floorThicknessInput) - Number(basementHeightInput);
+                markBasement = Number(markBasement.toFixed(1));
 
-                //new part 30.11
-                let text = document.getElementById('pSB0-table2');
-                if (text) text.textContent = Psb0;
-
-                let formulaPB0sText = `\\text{1)} P_{\\text{сек}}^{\\text{BO}} = \\frac{11.6 * ${U}}{3600*${Nb0}*0.3} = ${Psb0}`;
-                hiddenFormulaCont = 'hiddenFormulaPB0s';
-                formulaCont='formulaPB0s';
-                canvasCont='canvasPB0s';
-                calculate(formulaPB0sText, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('data-mark-b-text1');
+                if (text) text.textContent = markBasement;
             }
 
-            if (U && Nb1) {
-                Psb1 = (5.1*U)/(3600*Nb1*0.2);
-                Psb1 = Number(Psb1.toFixed(6));
-                let Pb1Calculate = "(5.1 * " + U + ")/(3600*${Nb1}*0.2) = " + Psb1;
-                allValue('[Pb1-calculate]', Pb1Calculate);
+            if (numFloors && numApartments && population) {
+                let allApartSum = numFloors * numApartments;
+                let text = document.getElementById('data-all-apart-sum-text1');
+                if (text) text.textContent = allApartSum;
 
-                let formulaPB1sText = `\\text{2)} P_{\\text{сек}}^{\\text{B1}} = \\frac{5.1 * ${U}}{3600*${Nb1}*0.2} = ${Psb1}`;
-                hiddenFormulaCont = 'hiddenFormulaPB1s';
-                formulaCont='formulaPB1s';
-                canvasCont='canvasPB1s';
-                calculate(formulaPB1sText, hiddenFormulaCont,formulaCont,canvasCont);
+                text = document.getElementById('data-all-apart-sum-text2');
+                if (text) text.textContent = allApartSum;
+
+                newU = population * allApartSum;
+                newU = Number(newU.toFixed(0));
+
+                text = document.getElementById('data-new-U');
+                if (text) text.textContent = newU;
             }
 
-            if (Nb0 && Psb0) {
-                //NP0 = Number((Nb0 * Number(Pb0.toFixed(1))).toFixed(3));
-                NP1 = Number((Nb0 * Psb0).toFixed(3));
-                allValue('[NP0-calculate]', NP1)
+            if (numApartments && numDevices && numFloors) {
+                newN = numApartments * numDevices * numFloors;
+                newN = Number(newN.toFixed(0));
 
-                let formulaA1NPText = `\\text{α(N}\\text{P}_с^\\text{B0}\\text{)} = α(${Nb0} * ${Psb0}) = α(${NP1})`;
-                hiddenFormulaCont = 'hiddenFormulaA1NP';
-                formulaCont='formulaA1NP';
-                canvasCont='canvasA1NP';
-                calculate(formulaA1NPText, hiddenFormulaCont,formulaCont,canvasCont);
-
-                //new part 25.11
-                let text = document.getElementById('P-s-B0-1');
-                if (text) text.textContent = Psb0;
-
-                text = document.getElementById('P-s-B0-2');
-                if (text) text.textContent = Psb0;
-
-                text = document.getElementById('N-B0');
-                if (text) text.textContent = Nb0;
-
-                text = document.getElementById('NP');
-                if (text) text.textContent = NP1;
+                let text = document.getElementById('data-new-N');
+                if (text) text.textContent = newN;
             }
 
-            if (NP1) {
-                let a = findAlphaByNP(NP1);
-                a = Number(a.toFixed(3));
-                allValue('[a1-calculate]', a);
-                qb0s = Number((5*a*0.3).toFixed(4));
-                let qb0sCalculate = "5 * " + a + " * 0.3 = " + qb0s + " л/с";
-                allValue('[qb0s-calculate]', qb0sCalculate);
+            if (newU && newN) {
+                let pHol = (5.6 * newU)/(3700 * 0.18 * newN);
+                pHol = Number(pHol.toFixed(2));
+                formula = `P_{\\text{хол}} = \\frac{Q_{\\text{ч}}^{\\text{хол}} * U}{3600 * q^{\\text{хол}}_{\\text{о}} * N} = \\frac{5.6 * ${newU}}{3600 * 0.18 * ${newN}} = ${pHol}`;
+                hiddenFormulaCont = 'hiddenFormulaPholC';
+                formulaCont='formulaPholC';
+                canvasCont='canvasPholC';
+                calculate(formula, hiddenFormulaCont,formulaCont,canvasCont);
 
-                let formulaQsB0Text = `q_{\\text{сек}}^{\\text{B0}} = 5 * ${a} * 0.3 = ${qb0s} \\frac{\\text{л}}{\\text{с}}`;
-                hiddenFormulaCont = 'hiddenFormulaQsB0';
-                formulaCont='formulaQsB0';
-                canvasCont='canvasQsB0';
-                calculate(formulaQsB0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                let pOb= (15.6 * newU)/(3700 * 0.25 * newN);
+                pOb = Number(pOb.toFixed(2));
+                formula = `P_{\\text{общ}} = \\frac{Q_{\\text{ч}}^{\\text{общ}} * U}{3600 * q^{\\text{общ}}_{\\text{о}} * N} = \\frac{15.6 * ${newU}}{3600 * 0.25 * ${newN}} = ${pOb}`;
+                hiddenFormulaCont = 'hiddenFormulaPobC';
+                formulaCont='formulaPobC';
+                canvasCont='canvasPobC';
+                calculate(formula, hiddenFormulaCont,formulaCont,canvasCont);
 
-                const Qb0maxsTableElement = document.getElementById('Qb0maxs-table');
-                if (Qb0maxsTableElement) Qb0maxsTableElement.textContent = qb0s;
-                allValue('Qb0maxs-table', qb0s);
+                let pHolN = Number((pHol * newN).toFixed(1));
+                let text = document.getElementById('data-Phol-N');
+                if (text) text.textContent = pHolN;
 
-                let element = document.getElementById('Qb0maxs-2');
-                if (element) element.textContent = qb0s;
+                let pObN = Number((pOb * newN).toFixed(1));
+                text = document.getElementById('data-Pob-N');
+                if (text) text.textContent = pObN;
 
-                element = document.getElementById('Qb0maxs-3');
-                if (element) element.textContent = qb0s;
+                let aHol = findAlphaByNP(pHolN);
+                aHol = Number(aHol.toFixed(3));
 
-                //значение в скобках рядом с qb0s
-                const b = Number((qb0s * 3.6).toFixed(3));
-                element = document.getElementById('Qb0maxs-b');
-                if (element) element.textContent = b;
+                text = document.getElementById('data-a-hol-1');
+                if (text) text.textContent = aHol;
+                text = document.getElementById('data-a-hol-2');
+                if (text) text.textContent = aHol;
 
-                // hvv
-                let result = findDQS(Number(qb0s));
-                let resultText = result.s + " * " + qb0s + "² = " + Number((Number(qb0s)**2 * result.s).toFixed(2));
-                h2 = Number((Number(qb0s)**2 * result.s).toFixed(2));
+                let qH = Number((5 * 0.18 * aHol).toFixed(4))
+                text = document.getElementById('data-q-hol');
+                if (text) text.textContent = qH;
 
-                let text = document.getElementById('h2-text');
-                if (text) text.textContent = h2;
+                let aOb = findAlphaByNP(pObN);
+                aOb = Number(aOb.toFixed(3));
 
-                const Qb0maxsText = document.getElementById('hvv-text');
-                if (Qb0maxsText) Qb0maxsText.textContent = resultText;
+                text = document.getElementById('data-a-ob-1');
+                if (text) text.textContent = aOb;
+                text = document.getElementById('data-a-ob-2');
+                if (text) text.textContent = aOb;
 
-                //блок проверки
-                if (result.firstD !== result.d) {
-                    let textParams = "Выполняем проверку водосчетчика: при d = " + result.firstD + " мм. S = " + result.firstS + " м/(л/с)²";
-                    let text = document.getElementById('hvv-check-params');
-                    if (text) text.textContent = textParams;
-
-                    const hvvFirst = Number((Number(qb0s)**2 * result.firstS).toFixed(3));
-                    let textCalculate = "h<sub>вод.</sub> = " + result.firstS + " * " + qb0s + "² = " + hvvFirst + " м. вод. ст, из этого следует, что потери напора выше допустимых, поэтому следует принять счетчик воды на один калибр больше.";
-                    text = document.getElementById('hvv-check-calculate');
-                    if (text) text.innerHTML = textCalculate;
-                }
-
-                let dText = document.getElementById('d-text');
-                if (dText) dText.textContent = result.d;
-
-                dText = document.getElementById('d-text1');
-                if (dText) dText.textContent = result.d;
-
-                const Qb0maxsElement = document.getElementById('Qb0maxs-1');
-                if (Qb0maxsElement) Qb0maxsElement.textContent = qb0s;
-                allValue('Qb0maxs-1', qb0s);
-
-                const NP1Element = document.getElementById('NP1-result');
-                if (NP1Element) NP1Element.textContent = NP1;
-
-                //H_l^ввод
-                if(dInput && lInput) {
-                    result = findMatchingValues(qb0s, Number(dInput));
-                    hL = Number((Number(lInput) * Number(result.i)).toFixed(3));
-                    resultText = lInput + " * " + Number(result.i.toFixed(3)) + " = " + hL;
-
-                    let text = document.getElementById('h-l-calculate');
-                    if (text) text.textContent = resultText;
-
-                    text = document.getElementById('h-l-text');
-                    if (text) text.textContent = Number(result.i.toFixed(3));
-
-                    text = document.getElementById('v-text');
-                    if (text) text.textContent = Number(result.v.toFixed(3));
-
-                    //new part 25.11
-                    text = document.getElementById('a-1');
-                    if (text) text.textContent = a;
-
-                    text = document.getElementById('a-2');
-                    if (text) text.textContent = a;
-
-                    let qTot = 5 * 0.3 * a;
-                    qTot = Number(qTot.toFixed(2));
-
-                    text = document.getElementById('q-tot-1');
-                    if (text) text.textContent = qTot;
-
-                    text = document.getElementById('q-tot-2');
-                    if (text) text.textContent = qTot;
-
-                    let qS = Number(qTot) + 1.6;
-                    qS = Number(qS.toFixed(2));
-                    text = document.getElementById('q-s');
-                    if (text) text.textContent = qS;
-                }
+                let qOb = Number((5 * 0.25 * aOb).toFixed(4))
+                text = document.getElementById('data-q-ob');
+                if (text) text.textContent = qOb;
             }
 
-            if (Nb1 && Psb1) {
-                NP2 = Number((Nb1 * Psb1).toFixed(3));
-                allValue('[NP1-calculate]', NP2)
+            if (markBasement && diameterInput && markLastFloor) {
+                let c = Number(diameterInput/2000) + Number(markBasement);
+                c = Number(c.toFixed(2));
 
-                let formulaA2NPText = `\\text{α(N}\\text{P}_с^\\text{B1}\\text{)} = α(${Nb1} * ${Psb1}) = α(${NP2})`;
-                hiddenFormulaCont = 'hiddenFormulaA2NP';
-                formulaCont='formulaA2NP';
-                canvasCont='canvasA2NP';
-                calculate(formulaA2NPText, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('c');
+                if (text) text.textContent = c;
+                hGeom = markLastFloor - c;
+                hGeom = Number(hGeom.toFixed(2));
+                text = document.getElementById('data-h-geom-1');
+                if (text) text.textContent = hGeom;
+                text = document.getElementById('data-h-geom-2');
+                if (text) text.textContent = hGeom;
             }
 
-            if (NP2) {
-                let a = findAlphaByNP(NP2);
-                a = Number(a.toFixed(3));
-                allValue('[a2-calculate]', a);
-                qb1s = Number((5*a*0.2).toFixed(4));
-                let qb1sCalculate = "5 * " + a + " * 0.2 = " + qb1s + " л/с";
-                allValue('[qb1s-calculate]', qb1sCalculate);
+            if (hVod && hGeom && nSum) {
+                hTreb = Number(hVod) + 2 + Number(hGeom) + Number(nSum);
+                hTreb = Number(hTreb.toFixed(2));
 
-                let formulaQsB1Text = `q_{\\text{сек}}^{\\text{B1}} = 5 * ${a} * 0.2 = ${qb1s} \\frac{\\text{л}}{\\text{с}}`;
-                hiddenFormulaCont = 'hiddenFormulaQsB1';
-                formulaCont='formulaQsB1';
-                canvasCont='canvasQsB1';
-                calculate(formulaQsB1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('hTreb-1');
+                if (text) text.textContent = hTreb;
 
-                const Qb1maxsTableElement = document.getElementById('Qb1maxs-table');
-                if (Qb1maxsTableElement) Qb1maxsTableElement.textContent = qb1s;
-                allValue('Qb1maxs-table', qb1s);
-
-                const NP2Element = document.getElementById('NP2-result');
-                if (NP2Element) NP2Element.textContent = NP2;
+                text = document.getElementById('hTreb-2');
+                if (text) text.textContent = hTreb;
             }
 
-            if (Psb0) {
-                Phb0 = (3600*0.3*Psb0)/300;
-                Phb0 = Number(Phb0.toFixed(6));
-                let Pb0Calculate = "(3600 * 0.3 * " + Psb0 + ")/300 = " + Phb0;
-                allValue('[Phb0-calculate]', Pb0Calculate);
+            if (hTreb && hGar) {
+                hNas = Number((hTreb - hGar).toFixed(2));
 
-                let formulaPhb0Text = `\\text{1)} P_{\\text{ч}}^{\\text{BO}} = \\frac{3600 * 0.3 * ${Psb0}}{300} = ${Phb0}`;
-                hiddenFormulaCont = 'hiddenFormulaPhB0';
-                formulaCont='formulaPhB0';
-                canvasCont='canvasPhB0';
-                calculate(formulaPhb0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                let text = document.getElementById('hNas-1');
+                if (text) text.textContent = hNas;
+
+                text = document.getElementById('hNas-2');
+                if (text) text.textContent = hNas;
             }
 
-            if (Phb0 && Nb0) {
-                NP3 = Number((Nb0 * Phb0).toFixed(3));
-                allValue('[NP3-calculate]', NP3)
 
-                let formulaA3NPText = `\\text{α(N}\\text{P}_ч^\\text{B0}\\text{)} = α(${Nb0} * ${Phb0}) = α(${NP3})`;
-                hiddenFormulaCont = 'hiddenFormulaA3NP';
-                formulaCont='formulaA3NP';
-                canvasCont='canvasA3NP';
-                calculate(formulaA3NPText, hiddenFormulaCont,formulaCont,canvasCont);
 
-                const Phb0Element = document.getElementById('Phb0-result');
-                const Nb0Element = document.getElementById('Nb0-result');
-
-                if (Phb0Element) Phb0Element.textContent = Phb0;
-                if (Nb0Element) Nb0Element.textContent = Nb0;
             }
-
-            if (NP3) {
-                let a = findAlphaByNP(NP3);
-                a = Number(a.toFixed(3));
-                allValue('[a3-calculate]', a);
-                qb0h = Number((0.005*a*300).toFixed(4));
-                let qb0hCalculate = "0.005 * " + a + " * 300 = " + qb0h + " м³/час;";//³
-                allValue('[qb0h-calculate]', qb0hCalculate);
-
-                let formulaQhB0Text = `q_{\\text{ч}}^{\\text{B0}} = 0.005 * ${a} * 300 = ${qb0h} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQhB0';
-                formulaCont='formulaQhB0';
-                canvasCont='canvasQhB0';
-                calculate(formulaQhB0Text, hiddenFormulaCont,formulaCont,canvasCont);
-
-                const Qb0maxhTableElement = document.getElementById('Qb0maxh-table');
-                if (Qb0maxhTableElement) Qb0maxhTableElement.textContent = qb0h;
-                allValue('Qb0maxh-table', qb0h);
-
-                // const Qb0maxhElement = document.getElementById('Qb0maxh-text');
-                // if (Qb0maxhElement) Qb0maxhElement.textContent = qb0h;
-
-                const NP3Element = document.getElementById('NP3-result');
-                if (NP3Element) NP3Element.textContent = NP3;
-            }
-
-            if (Psb1) {
-                Phb1 = (3600*0.2*Psb1)/200;
-                Phb1 = Number(Phb1.toFixed(6));
-                let Pb1Calculate = "(3600 * 0.2 * " + Psb1 + ")/200 = " + Phb1;
-                allValue('[Phb1-calculate]', Pb1Calculate);
-
-                let formulaPhb1Text = `\\text{2)} P_{\\text{ч}}^{\\text{B1}} = \\frac{3600 * 0.2 * ${Psb1}}{200} = ${Phb1}`;
-                hiddenFormulaCont = 'hiddenFormulaPhB1';
-                formulaCont='formulaPhB1';
-                canvasCont='canvasPhB1';
-                calculate(formulaPhb1Text, hiddenFormulaCont,formulaCont,canvasCont);
-            }
-
-            if (Phb1 && Nb1) {
-                NP4 = Number((Nb1 * Phb1).toFixed(3));
-                allValue('[NP4-calculate]', NP4)
-
-                let formulaA4NPText = `\\text{α(N}\\text{P}_ч^\\text{B1}\\text{)} = α(${Nb1} * ${Phb1}) = α(${NP4})`;
-                hiddenFormulaCont = 'hiddenFormulaA4NP';
-                formulaCont='formulaA4NP';
-                canvasCont='canvasA4NP';
-                calculate(formulaA4NPText, hiddenFormulaCont,formulaCont,canvasCont);
-
-                const Phb0Element = document.getElementById('Phb1-result');
-                const Nb0Element = document.getElementById('Nb1-result');
-
-                if (Phb0Element) Phb0Element.textContent = Phb0;
-                if (Nb0Element) Nb0Element.textContent = Nb0;
-            }
-
-            if (NP4) {
-                let a = findAlphaByNP(NP4);
-                a = Number(a.toFixed(3));
-                allValue('[a4-calculate]', a);
-                qb1h = Number((0.005*a*200).toFixed(4));
-                let qb1hCalculate = "0.005 * " + a + " * 200 = " + qb1h + " м³/час;";//³
-                allValue('[qb1h-calculate]', qb1hCalculate);
-
-                let formulaQhB1Text = `q_{\\text{ч}}^{\\text{B1}} = 0.005 * ${a} * 200 = ${qb1h} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQhB1';
-                formulaCont='formulaQhB1';
-                canvasCont='canvasQhB1';
-                calculate(formulaQhB1Text, hiddenFormulaCont,formulaCont,canvasCont);
-
-                const Qb1maxhTableElement = document.getElementById('Qb1maxh-table');
-                if (Qb1maxhTableElement) Qb1maxhTableElement.textContent = qb1h;
-                allValue('Qb1maxh-table', qb1h);
-
-                const NP4Element = document.getElementById('NP4-result');
-                if (NP4Element) NP4Element.textContent = NP4;
-            }
-
-            if (h1 && h2) {
-                hSSum = Number((Number(h1) + Number(h2)).toFixed(3));
-                let text = h1 + " + " + h2 + " = " + hSSum;
-                const element = document.getElementById('hs-sum');
-                if (element) element.textContent = text;
-            }
-
-            if (hGeom && hIlInput && h2 && hL) {
-                hTr = Number(hGeom) + Number(hIlInput) + 20 + Number(h2) + Number(hL);
-                hTr = Number(hTr.toFixed(2))
-                let text = Number(hGeom.toFixed(1)) + " + " + hIlInput + " + 20 + " + h2 + " + " + Number(hL.toFixed(3)) + " = " + hTr;
-                const element = document.getElementById('htr-sum-text');
-                if (element) element.textContent = text;
-            }
-
-            if (hTr && hGInput) {
-                let hP = Number(hTr) - Number(hGInput);
-                hP = Number(hP.toFixed(2))
-                let text = hTr + " - " + hGInput + " = " + hP;
-                let element = document.getElementById('h-p-calculate');
-                if (element) element.textContent = text;
-
-                element = document.getElementById('h-p-text');
-                if (element) element.textContent = hP;
-            }
-
-            //new part 30.11
-            if (nInput && Psb0) {
-                let np = Number((nInput * Psb0).toFixed(3));
-                let text = document.getElementById('np-table2');
-                if (text) text.textContent = np;
-
-                let a = findAlphaByNP(np);
-                a = Number(a.toFixed(3))
-                text = document.getElementById('a-table2');
-                if (text) text.textContent = a;
-
-                let qSB0 = Number((5 * 0.3 * a).toFixed(3));
-                text = document.getElementById('qSB0-table2');
-                if (text) text.textContent = qSB0;
-
-                let qSK1 = Number((1.6 + qSB0).toFixed(3));
-                text = document.getElementById('qSK1-table2');
-                if (text) text.textContent = qSK1;
-            }
-        }
     });
 }
 
-//new part 25.11
-let formulaText = `q^{\\text{sl}} = \\frac{q^{\\text{tot}}_{\\text{hr}}}{3.6} + k_s q^s_0, л/c.`;
-hiddenFormulaCont = 'hiddenFormulaQsl';
-formulaCont='formulaQsl';
-canvasCont='canvasQsl';
-calculate(formulaText, hiddenFormulaCont,formulaCont,canvasCont);
+let formula = `P_{\\text{хол}} = \\frac{Q_{\\text{ч}}^{\\text{хол}} * U}{3600 * q^{\\text{хол}}_{\\text{о}} * N}`;
+hiddenFormulaCont = 'hiddenFormulaPhol';
+formulaCont='formulaPhol';
+canvasCont='canvasPhol';
+calculate(formula, hiddenFormulaCont,formulaCont,canvasCont);
 
-formulaText = `V \\sqrt{\\frac{h}{d}} \\geq k, (4.2)`;
-hiddenFormulaCont = 'hiddenFormulaV';
-formulaCont='formulaV';
-canvasCont='canvasV';
-calculate(formulaText, hiddenFormulaCont,formulaCont,canvasCont);
-//
+formula = `q^{\\text{хол}}_{\\text{расч}} = 5 * q^{\\text{хол}}_{\\text{о}} * α_{\\text{хол}}`;
+hiddenFormulaCont = 'hiddenFormulaQrhol';
+formulaCont='formulaQrhol';
+canvasCont='canvasQrhol';
+calculate(formula, hiddenFormulaCont,formulaCont,canvasCont);
 
-let formulaQdText = `q_{\\text{сут}} = \\frac{q_\\text{0 сут} * U}{1000}`;
-hiddenFormulaCont = 'hiddenFormulaQd';
-formulaCont='formulaQd';
-canvasCont='canvasQd';
-calculate(formulaQdText, hiddenFormulaCont,formulaCont,canvasCont);
+formula = `P_{\\text{общ}} = \\frac{Q_{\\text{ч}}^{\\text{общ}} * U}{3600 * q^{\\text{общ}}_{\\text{о}} * N}`;
+hiddenFormulaCont = 'hiddenFormulaPob';
+formulaCont='formulaPob';
+canvasCont='canvasPob';
+calculate(formula, hiddenFormulaCont,formulaCont,canvasCont);
 
-let formulaQmhText = `q_{\\text{ср час}} = \\frac{q_\\text{сут}}{T} \\text{ , (3.3)}`;
-hiddenFormulaCont = 'hiddenFormulaQmh';
-formulaCont='formulaQmh';
-canvasCont='canvasQmh';
-calculate(formulaQmhText, hiddenFormulaCont,formulaCont,canvasCont);
-
-let formulaPsText = `P_{\\text{сек}} = \\frac{q_{\\text{0 час}} * \\text{U}}{3600 * \\text{N} * q_{\\text{0}}} {\\text{, (3.4) где}}`;
-hiddenFormulaCont = 'hiddenFormulaPs';
-formulaCont='formulaPs';
-canvasCont='canvasPs';
-calculate(formulaPsText, hiddenFormulaCont,formulaCont,canvasCont);
-
-let formulaPhText = `P_{\\text{ч}} = \\frac{P_{\\text{c}} * 3600 * q}{q_{\\text{0ч}}} {\\text{, (3.5) где}}`;
-hiddenFormulaCont = 'hiddenFormulaPh';
-formulaCont='formulaPh';
-canvasCont='canvasPh';
-calculate(formulaPhText, hiddenFormulaCont,formulaCont,canvasCont);
-
-let formulaTableQdText = `q_{\\text{сут.}} \\text{, } \\frac{\\text{м³}}{\\text{сут}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQd';
-formulaCont='formulaTableQd';
-canvasCont='canvasTableQd';
-calculate(formulaTableQdText, hiddenFormulaCont,formulaCont,canvasCont);
-
-let formulaTableQmhText = `q_{\\text{ср. час}} \\text{, } \\frac{\\text{м³}}{\\text{час}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQmh';
-formulaCont='formulaTableQmh';
-canvasCont='canvasTableQmh';
-calculate(formulaTableQmhText, hiddenFormulaCont,formulaCont,canvasCont);
-
-let formulaTableQmaxhText = `q_{\\text{max час}} \\text{, } \\frac{\\text{м³}}{\\text{час}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQmaxh';
-formulaCont='formulaTableQmaxh';
-canvasCont='canvasTableQmaxh';
-calculate(formulaTableQmaxhText, hiddenFormulaCont,formulaCont,canvasCont);
-
-let formulaTableQmaxsText = `q_{\\text{max сек.}} \\text{, } \\frac{\\text{л}}{\\text{сек}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQmaxs';
-formulaCont='formulaTableQmaxs';
-canvasCont='canvasTableQmaxs';
-calculate(formulaTableQmaxsText, hiddenFormulaCont,formulaCont,canvasCont);
+formula = `q^{\\text{общ}}_{\\text{расч}} = 5 * q^{\\text{общ}}_{\\text{о}} * α_{\\text{общ}}`;
+hiddenFormulaCont = 'hiddenFormulaQrob';
+formulaCont='formulaQrob';
+canvasCont='canvasQrob';
+calculate(formula, hiddenFormulaCont,formulaCont,canvasCont);
 
 function allValue(item, value) {
     let items = document.querySelectorAll(item);
@@ -816,1697 +483,6 @@ function findAlphaByNP(npValue) {
         }
     }
 }
-
-function findMatchingValues(inputQ, inputD) {
-    // 1. Копируем и сортируем — без мутации
-    const sorted = [...dataset].sort((a, b) => a.Q - b.Q);
-
-    // 2. Находим ближайшее Q >= inputQ
-    const foundQ = sorted.find(entry => entry.Q >= inputQ);
-    if (!foundQ) return null;
-
-    const values = foundQ.values;
-    let target = null;
-
-    // 3. Ищем строку с нужным d
-    target = values.find(item =>
-        item.d === inputD &&
-        item.v >= 0.3 &&
-        item.v <= 1.5
-    );
-
-    // 4. Если не нашли по d — ищем след подходящее v
-    if (!target) {
-        target = values.find(item =>
-            item.d > inputD &&
-            item.v >= 0.3 &&
-            item.v <= 1.5
-        );
-    }
-
-    if (!target) {
-        console.log("Значение с нужным v не найдено")
-        return null;
-    }
-
-    // 4. Возвращаем результат
-    return {
-        inputQ,
-        Q_used: foundQ.Q,
-        d: target.d,
-        v: target.v,
-        i: target.i / 1000,
-        i1000: target.i
-    };
-}
-
-// function findMatchingValues(inputQ) {
-//     // сортируем Q по возрастанию
-//     const sorted = [...dataset].sort((a, b) => a.Q - b.Q);
-//
-//     // находим ближайшее значение Q >= inputQ
-//     const foundQ = sorted.find(entry => entry.Q >= inputQ);
-//     if (!foundQ) return null;
-//
-//     // находим первую строку, где v в диапазоне 0.3–1.5
-//     const target = foundQ.values.find(item => item.v >= 0.3 && item.v <= 1.5);
-//     if (!target) return null;
-//
-//     return {
-//         inputQ,
-//         Q_used: foundQ.Q,
-//         d: target.d,
-//         v: target.v,
-//         i: target.i / 1000,
-//         i1000: target.i
-//     };
-// }
-
-function findDQS(qInput) {
-    const table = [
-        { d: 15, q: 1.2, s: 14.5 },
-        { d: 20, q: 2, s: 5.18 },
-        { d: 25, q: 2.8, s: 2.64 },
-        { d: 32, q: 4, s: 1.3 },
-        { d: 40, q: 6.4, s: 0.5 },
-        { d: 50, q: 12, s: 0.143 },
-        { d: 65, q: 17, s: 0.0081 },
-        { d: 80, q: 36, s: 0.00264 },
-        { d: 100, q: 65, s: 0.000766 },
-        { d: 150, q: 140, s: 0.000013 },
-        { d: 200, q: 210, s: 0.000035 },
-        { d: 250, q: 380, s: 0.000018 }
-    ];
-
-    // Находим первую строку, где q > qInput
-    let index = table.findIndex(row => row.q > qInput);
-
-    // Если нет больше — берём последнюю
-    if (index === -1) return table[table.length - 1];
-    let result = table[index];
-
-    const firstD = result.d;
-    const firstS = result.s;
-
-    // Проверка условия
-    while (qInput ** 2 * result.s > 5 && index + 1 < table.length) {
-        result = table[index + 1];
-        index++;
-    }
-
-    return{
-        qInput,
-        d: result.d,
-        q: result.q,
-        s: result.s,
-        firstD: firstD,
-        firstS: firstS
-    };
-}
-
-console.log(findDQS(1.5));
-// => { d: 20, q: 2, s: 70 }
-
-console.log(findDQS(3));
-// => { d: 25, q: 2.8, s: 2.64 } → 3² * 2.64 = 23.76 > 5 → берём следующее → { d: 32, q: 4, s: 1.3 }
-
-console.log(findDQS(6));
-// => { d: 40, q: 6.4, s: 0.5 } (6²*0.5=18>5 → берём следующее {d:50,...})
-
-console.log(findDQS(1,16));
-// => { d: 40, q: 6.4, s: 0.5 } (6²*0.5=18>5 → берём следующее {d:50,...})
-
-console.log("111");
-// => { d: 40, q: 6.4, s: 0.5 } (6²*0.5=18>5 → берём следующее {d:50,...})
-
-console.log(findDQS(0,72));
-// => { d: 40, q: 6.4, s: 0.5 } (6²*0.5=18>5 → берём следующее {d:50,...})
-
-const dataset = [
-    {
-        "Q": 0.010,
-        "values": [
-            { "d": 6, "v": 0.47, "i": 257.6 },
-            { "d": 8, "v": 0.19, "i": 29.9 }
-        ]
-    },
-    {
-        "Q": 0.015,
-        "values": [
-            { "d": 6, "v": 0.71, "i": 538.7 },
-            { "d": 8, "v": 0.29, "i": 61.2 }
-        ]
-    },
-    {
-        "Q": 0.020,
-        "values": [
-            { "d": 6, "v": 0.94, "i": 916.1 },
-            { "d": 8, "v": 0.39, "i": 102.2 }
-        ]
-    },
-    {
-        "Q": 0.025,
-        "values": [
-            { "d": 6, "v": 1.18, "i": 1389 },
-            { "d": 8, "v": 0.49, "i": 152.8 },
-            { "d": 10, "v": 0.24, "i": 26.6 }
-        ]
-    },
-    {
-        "Q": 0.030,
-        "values": [
-            { "d": 6, "v": 1.41, "i": 1989 },
-            { "d": 8, "v": 0.58, "i": 212.6 },
-            { "d": 10, "v": 0.28, "i": 36.7 }
-        ]
-    },
-    {
-        "Q": 0.035,
-        "values": [
-            { "d": 6, "v": 1.65, "i": 2707.0 },
-            { "d": 8, "v": 0.68, "i": 281.8 },
-            { "d": 10, "v": 0.33, "i": 48.2 },
-            { "d": 15, "v": 0.21, "i": 15.3 }
-        ]
-    },
-    {
-        "Q": 0.040,
-        "values": [
-            { "d": 6, "v": 1.88, "i": 3536.0 },
-            { "d": 8, "v": 0.78, "i": 360.1 },
-            { "d": 10, "v": 0.38, "i": 61.2 },
-            { "d": 15, "v": 0.24, "i": 19.4 }
-        ]
-    },
-    {
-        "Q": 0.045,
-        "values": [
-            { "d": 6, "v": 2.12, "i": 4475.0 },
-            { "d": 8, "v": 0.87, "i": 447.6 },
-            { "d": 10, "v": 0.43, "i": 75.7 },
-            { "d": 15, "v": 0.27, "i": 23.9 }
-        ]
-    },
-    {
-        "Q": 0.055,
-        "values": [
-            { "d": 6, "v": 2.35, "i": 5525.0 },
-            { "d": 8, "v": 0.97, "i": 544.1 },
-            { "d": 10, "v": 0.47, "i": 91.5 },
-            { "d": 15, "v": 0.29, "i": 28.8 }
-        ]
-    },
-    {
-        "Q": 0.060,
-        "values": [
-            { "d": 6, "v": 2.59, "i": 6685.0 },
-            { "d": 8, "v": 1.07, "i": 649.8 },
-            { "d": 10, "v": 0.52, "i": 108.7 },
-            { "d": 15, "v": 0.32, "i": 34.1 }
-        ]
-    },
-    {
-        "Q": 0.060,
-        "values": [
-            { "d": 6, "v": 2.83, "i": 7055.0 },
-            { "d": 8, "v": 1.16, "i": 764.5 },
-            { "d": 10, "v": 0.57, "i": 127.3 },
-            { "d": 15, "v": 0.35, "i": 39.9 }
-        ]
-    },
-    {
-        "Q": 0.065,
-        "values": [
-            { "d": 6, "v": 3.06, "i": 9337.0 },
-            { "d": 8, "v": 1.28, "i": 831.2 },
-            { "d": 10, "v": 0.62, "i": 147.3 },
-            { "d": 15, "v": 0.38, "i": 46.0 },
-            { "d": 20, "v": 0.20, "i": 9.84 }
-        ]
-    },
-    {
-        "Q": 0.070,
-        "values": [
-            { "d": 8, "v": 1.36, "i": 1034.0 },
-            { "d": 10, "v": 0.66, "i": 168.7 },
-            { "d": 15, "v": 0.41, "i": 52.6 },
-            { "d": 20, "v": 0.22, "i": 11.2 }
-        ]
-    },
-    {
-        "Q": 0.075,
-        "values": [
-            { "d": 8, "v": 1.46, "i": 1187.0 },
-            { "d": 10, "v": 0.71, "i": 191.4 },
-            { "d": 15, "v": 0.44, "i": 59.5 },
-            { "d": 20, "v": 0.23, "i": 12.7 }
-        ]
-    },
-    {
-        "Q": 0.080,
-        "values": [
-            { "d": 8, "v": 1.55, "i": 1350.0 },
-            { "d": 10, "v": 0.76, "i": 215.5 },
-            { "d": 15, "v": 0.47, "i": 66.9 },
-            { "d": 20, "v": 0.25, "i": 14.2 }
-        ]
-    },
-    {
-        "Q": 0.085,
-        "values": [
-            { "d": 8, "v": 1.65, "i": 1524.0 },
-            { "d": 10, "v": 0.80, "i": 240.9 },
-            { "d": 15, "v": 0.50, "i": 74.6 },
-            { "d": 20, "v": 0.27, "i": 15.8 }
-        ]
-    },
-    {
-        "Q": 0.090,
-        "values": [
-            { "d": 8, "v": 1.75, "i": 1709.0 },
-            { "d": 10, "v": 0.85, "i": 267.8 },
-            { "d": 15, "v": 0.53, "i": 82.8 },
-            { "d": 20, "v": 0.28, "i": 17.5 }
-        ]
-    },
-    {
-        "Q": 0.095,
-        "values": [
-            { "d": 8, "v": 1.84, "i": 1904.0 },
-            { "d": 10, "v": 0.90, "i": 295.9 },
-            { "d": 15, "v": 0.56, "i": 91.3 },
-            { "d": 20, "v": 0.30, "i": 19.2 }
-        ]
-    },
-    {
-        "Q": 0.100,
-        "values": [
-            { "d": 8, "v": 1.94, "i": 2109.0 },
-            { "d": 10, "v": 0.95, "i": 325.5 },
-            { "d": 15, "v": 0.59, "i": 100.2 },
-            { "d": 20, "v": 0.31, "i": 21.1 }
-        ]
-    },
-    {
-        "Q": 0.110,
-        "values": [
-            { "d": 8, "v": 2.13, "i": 2552.0 },
-            { "d": 10, "v": 1.04, "i": 388.6 },
-            { "d": 15, "v": 0.65, "i": 119.3 },
-            { "d": 20, "v": 0.34, "i": 25.0 }
-        ]
-    },
-    {
-        "Q": 0.12,
-        "values": [
-            { "d": 8, "v": 2.33, "i": 3037.0 },
-            { "d": 10, "v": 1.14, "i": 457.2 },
-            { "d": 15, "v": 0.71, "i": 139.9 },
-            { "d": 20, "v": 0.37, "i": 29.22 },
-            { "d": 25, "v": 0.22, "i": 8.44 }
-        ]
-    },
-    {
-        "Q": 0.13,
-        "values": [
-            { "d": 8, "v": 2.52, "i": 3565.0 },
-            { "d": 10, "v": 1.23, "i": 531.2 },
-            { "d": 15, "v": 0.77, "i": 162.0 },
-            { "d": 20, "v": 0.41, "i": 33.7 },
-            { "d": 25, "v": 0.24, "i": 9.72 }
-        ]
-    },
-    {
-        "Q": 0.14,
-        "values": [
-            { "d": 8, "v": 2.72, "i": 4134.0 },
-            { "d": 10, "v": 1.32, "i": 616.0 },
-            { "d": 15, "v": 0.82, "i": 185.7 },
-            { "d": 20, "v": 0.44, "i": 38.5 },
-            { "d": 25, "v": 0.26, "i": 11.1 }
-        ]
-    },
-    {
-        "Q": 0.15,
-        "values": [
-            { "d": 8, "v": 2.91, "i": 4740.0 },
-            { "d": 10, "v": 1.42, "i": 707.2 },
-            { "d": 15, "v": 0.88, "i": 211.0 },
-            { "d": 20, "v": 0.47, "i": 43.6 },
-            { "d": 25, "v": 0.28, "i": 12.5 }
-        ]
-    },
-    {
-        "Q": 0.16,
-        "values": [
-            { "d": 8, "v": 3.10, "i": 5400.0 },
-            { "d": 10, "v": 1.51, "i": 804.6 },
-            { "d": 15, "v": 0.94, "i": 237.8 },
-            { "d": 20, "v": 0.50, "i": 49.0 },
-            { "d": 25, "v": 0.30, "i": 14.0 }
-        ]
-    },
-    {
-        "Q": 0.17,
-        "values": [
-            { "d": 10, "v": 1.62, "i": 908.3 },
-            { "d": 15, "v": 1.00, "i": 266.2 },
-            { "d": 20, "v": 0.53, "i": 54.6 },
-            { "d": 25, "v": 0.32, "i": 15.6 }
-        ]
-    },
-    {
-        "Q": 0.18,
-        "values": [
-            { "d": 10, "v": 1.70, "i": 1018.0 },
-            { "d": 15, "v": 1.06, "i": 296.1 },
-            { "d": 20, "v": 0.55, "i": 60.6 },
-            { "d": 25, "v": 0.34, "i": 17.3 }
-        ]
-    },
-    {
-        "Q": 0.19,
-        "values": [
-            { "d": 10, "v": 1.80, "i": 1135.0 },
-            { "d": 15, "v": 1.12, "i": 327.6 },
-            { "d": 20, "v": 0.59, "i": 66.9 },
-            { "d": 25, "v": 0.36, "i": 19.1 },
-            { "d": 32, "v": 0.20, "i": 4.67 }
-        ]
-    },
-    {
-        "Q": 0.20,
-        "values": [
-            { "d": 10, "v": 1.89, "i": 1257.0 },
-            { "d": 15, "v": 1.18, "i": 350.5 },
-            { "d": 20, "v": 0.62, "i": 73.5 },
-            { "d": 25, "v": 0.37, "i": 20.9 },
-            { "d": 32, "v": 0.21, "i": 5.11 }
-        ]
-    },
-    {
-        "Q": 0.25,
-        "values": [
-            { "d": 10, "v": 2.37, "i": 1964.0 },
-            { "d": 15, "v": 1.47, "i": 550.4 },
-            { "d": 20, "v": 0.78, "i": 110.6 },
-            { "d": 25, "v": 0.47, "i": 31.2 },
-            { "d": 32, "v": 0.26, "i": 7.57 },
-            { "d": 40, "v": 0.20, "i": 3.91 }
-        ]
-    },
-    {
-        "Q": 0.30,
-        "values": [
-            { "d": 10, "v": 2.84, "i": 2829.0 },
-            { "d": 15, "v": 1.77, "i": 807.0 },
-            { "d": 20, "v": 0.94, "i": 154.9 },
-            { "d": 25, "v": 0.56, "i": 43.4 },
-            { "d": 32, "v": 0.31, "i": 10.5 },
-            { "d": 40, "v": 0.24, "i": 5.39 }
-        ]
-    },
-    {
-        "Q": 0.35,
-        "values": [
-            { "d": 10, "v": 3.31 },
-            { "d": 15, "v": 2.03, "i": 1098.0 },
-            { "d": 20, "v": 1.09, "i": 206.4 },
-            { "d": 25, "v": 0.65, "i": 57.5 },
-            { "d": 32, "v": 0.37, "i": 13.8 },
-            { "d": 40, "v": 0.28, "i": 7.08 }
-        ]
-    },
-    {
-        "Q": 0.40,
-        "values": [
-            { "d": 15, "v": 2.33, "i": 1435.0 },
-            { "d": 20, "v": 1.25, "i": 265.6 },
-            { "d": 25, "v": 0.75, "i": 73.5 },
-            { "d": 32, "v": 0.42, "i": 17.5 },
-            { "d": 40, "v": 0.32, "i": 8.98 }
-        ]
-    },
-    {
-        "Q": 0.45,
-        "values": [
-            { "d": 15, "v": 2.65, "i": 1816.0 },
-            { "d": 20, "v": 1.40, "i": 336.1 },
-            { "d": 25, "v": 0.84, "i": 91.3 },
-            { "d": 32, "v": 0.47, "i": 21.6 },
-            { "d": 40, "v": 0.36, "i": 11.1 },
-            { "d": 50, "v": 0.21, "i": 3.11 }
-        ]
-    },
-    {
-        "Q": 0.50,
-        "values": [
-            { "d": 15, "v": 2.95, "i": 2242.0 },
-            { "d": 20, "v": 1.53, "i": 414.9 },
-            { "d": 25, "v": 0.93, "i": 110.9 },
-            { "d": 32, "v": 0.52, "i": 26.2 },
-            { "d": 40, "v": 0.40, "i": 13.4 },
-            { "d": 50, "v": 0.24, "i": 3.75 }
-        ]
-    },
-    {
-        "Q": 0.55,
-        "values": [
-            { "d": 15, "v": 3.24, "i": 2712.0 },
-            { "d": 20, "v": 1.72, "i": 502.1 },
-            { "d": 25, "v": 1.03, "i": 132.5 },
-            { "d": 32, "v": 0.57, "i": 31.1 },
-            { "d": 40, "v": 0.44, "i": 15.9 },
-            { "d": 50, "v": 0.26, "i": 4.44 }
-        ]
-    },
-    {
-        "Q": 0.60,
-        "values": [
-            { "d": 20, "v": 1.87, "i": 597.5 },
-            { "d": 25, "v": 1.12, "i": 155.8 },
-            { "d": 32, "v": 0.63, "i": 35.5 },
-            { "d": 40, "v": 0.48, "i": 18.6 },
-            { "d": 50, "v": 0.28, "i": 5.18 }
-        ]
-    },
-    {
-        "Q": 0.65,
-        "values": [
-            { "d": 20, "v": 2.03, "i": 701.2 },
-            { "d": 25, "v": 1.21, "i": 180.7 },
-            { "d": 32, "v": 0.68, "i": 42.2 },
-            { "d": 40, "v": 0.52, "i": 21.5 },
-            { "d": 50, "v": 0.31, "i": 5.97 },
-            { "d": 70, "v": 0.19, "i": 1.82 }
-        ]
-    },
-    {
-        "Q": 0.70,
-        "values": [
-            { "d": 20, "v": 2.18, "i": 813.3 },
-            { "d": 25, "v": 1.31, "i": 209.6 },
-            { "d": 32, "v": 0.73, "i": 49.4 },
-            { "d": 40, "v": 0.55, "i": 24.6 },
-            { "d": 50, "v": 0.33, "i": 6.81 },
-            { "d": 70, "v": 0.20, "i": 2.07 }
-        ]
-    },
-    {
-        "Q": 0.75,
-        "values": [
-            { "d": 20, "v": 2.34, "i": 933.6 },
-            { "d": 25, "v": 1.40, "i": 240.6 },
-            { "d": 32, "v": 0.78, "i": 54.9 },
-            { "d": 40, "v": 0.60, "i": 27.9 },
-            { "d": 50, "v": 0.35, "i": 7.70 },
-            { "d": 70, "v": 0.22, "i": 2.34 }
-        ]
-    },
-    {
-        "Q": 0.80,
-        "values": [
-            { "d": 20, "v": 3.50, "i": 1062 },
-            { "d": 25, "v": 1.50, "i": 273.8 },
-            { "d": 32, "v": 0.84, "i": 61.9 },
-            { "d": 40, "v": 0.64, "i": 31.3 },
-            { "d": 50, "v": 0.38, "i": 8.64 },
-            { "d": 70, "v": 0.23, "i": 2.63 }
-        ]
-    },
-    {
-        "Q": 0.85,
-        "values": [
-            { "d": 20, "v": 2.05, "i": 1199 },
-            { "d": 25, "v": 1.59, "i": 309.1 },
-            { "d": 32, "v": 0.89, "i": 69.2 },
-            { "d": 40, "v": 0.68, "i": 35.0 },
-            { "d": 50, "v": 0.40, "i": 9.64 },
-            { "d": 70, "v": 0.24, "i": 2.92 }
-        ]
-    },
-    {
-        "Q": 1.00,
-        "values": [
-            { "d": 20, "v": 3.12, "i": 1680 },
-            { "d": 25, "v": 1.87, "i": 427.8 },
-            { "d": 32, "v": 1.05, "i": 93.6 },
-            { "d": 40, "v": 0.80, "i": 47.2 },
-            { "d": 50, "v": 0.47, "i": 12.9 },
-            { "d": 70, "v": 0.29, "i": 3.89 },
-            { "d": 80, "v": 0.20, "i": 1.64 }
-        ]
-    },
-    {
-        "Q": 1.05,
-        "values": [
-            { "d": 25, "v": 1.96, "i": 471.6 },
-            { "d": 32, "v": 1.10, "i": 102.6 },
-            { "d": 40, "v": 0.84, "i": 51.7 },
-            { "d": 50, "v": 0.49, "i": 14.1 },
-            { "d": 70, "v": 0.30, "i": 4.24 },
-            { "d": 80, "v": 0.21, "i": 1.79 }
-        ]
-    },
-    {
-        "Q": 1.10,
-        "values": [
-            { "d": 25, "v": 2.06, "i": 517.6 },
-            { "d": 32, "v": 1.15, "i": 111.9 },
-            { "d": 40, "v": 0.88, "i": 56.3 },
-            { "d": 50, "v": 0.52, "i": 15.3 },
-            { "d": 70, "v": 0.32, "i": 4.61 },
-            { "d": 80, "v": 0.22, "i": 1.94 }
-        ]
-    },
-    {
-        "Q": 1.15,
-        "values": [
-            { "d": 25, "v": 2.15, "i": 565.7 },
-            { "d": 32, "v": 1.20, "i": 121.3 },
-            { "d": 40, "v": 0.92, "i": 61.1 },
-            { "d": 50, "v": 0.54, "i": 16.6 },
-            { "d": 70, "v": 0.33, "i": 4.99 },
-            { "d": 80, "v": 0.23, "i": 2.10 }
-        ]
-    },
-    {
-        "Q": 1.20,
-        "values": [
-            { "d": 25, "v": 2.24, "i": 616.0 },
-            { "d": 32, "v": 1.25, "i": 132.0 },
-            { "d": 40, "v": 0.95, "i": 66.1 },
-            { "d": 50, "v": 0.57, "i": 18.0 },
-            { "d": 70, "v": 0.35, "i": 5.38 },
-            { "d": 80, "v": 0.24, "i": 2.26 }
-        ]
-    },
-    {
-        "Q": 1.25,
-        "values": [
-            { "d": 25, "v": 2.34, "i": 668.4 },
-            { "d": 32, "v": 1.31, "i": 143.3 },
-            { "d": 40, "v": 0.99, "i": 71.4 },
-            { "d": 50, "v": 0.59, "i": 19.4 },
-            { "d": 70, "v": 0.36, "i": 5.79 },
-            { "d": 80, "v": 0.25, "i": 2.43 }
-        ]
-    },
-    {
-        "Q": 1.30,
-        "values": [
-            { "d": 25, "v": 2.43, "i": 723.0 },
-            { "d": 32, "v": 1.36, "i": 155.0 },
-            { "d": 40, "v": 1.03, "i": 76.8 },
-            { "d": 50, "v": 0.61, "i": 20.8 },
-            { "d": 70, "v": 0.37, "i": 6.21 },
-            { "d": 80, "v": 0.26, "i": 2.60 }
-        ]
-    },
-    {
-        "Q": 1.35,
-        "values": [
-            { "d": 25, "v": 2.52, "i": 779.6 },
-            { "d": 32, "v": 1.41, "i": 167.1 },
-            { "d": 40, "v": 1.07, "i": 82.4 },
-            { "d": 50, "v": 0.64, "i": 22.3 },
-            { "d": 70, "v": 0.39, "i": 6.64 },
-            { "d": 80, "v": 0.27, "i": 2.78 },
-            { "d": 90, "v": 0.20 }
-        ]
-    },
-    {
-        "Q": 1.40,
-        "values": [
-            { "d": 25, "v": 2.62, "i": 838.5 },
-            { "d": 32, "v": 1.46, "i": 179.7 },
-            { "d": 40, "v": 1.11, "i": 88.2 },
-            { "d": 50, "v": 0.66, "i": 23.8 },
-            { "d": 70, "v": 0.40, "i": 7.09 },
-            { "d": 80, "v": 0.28, "i": 2.97 },
-            { "d": 90, "v": 0.21 }
-        ]
-    },
-    {
-        "Q": 1.45,
-        "values": [
-            { "d": 25, "v": 2.71, "i": 899.4 },
-            { "d": 32, "v": 1.52, "i": 192.8 },
-            { "d": 40, "v": 1.15, "i": 94.1 },
-            { "d": 50, "v": 0.68, "i": 25.4 },
-            { "d": 70, "v": 0.42, "i": 7.55 },
-            { "d": 80, "v": 0.29, "i": 3.16 },
-            { "d": 90, "v": 0.22 }
-        ]
-    },
-    {
-        "Q": 1.50,
-        "values": [
-            { "d": 25, "v": 2.80, "i": 962.5 },
-            { "d": 32, "v": 1.57, "i": 206.3 },
-            { "d": 40, "v": 1.19, "i": 100.3 },
-            { "d": 50, "v": 0.71, "i": 27.0 },
-            { "d": 70, "v": 0.43, "i": 8.03 },
-            { "d": 80, "v": 0.30, "i": 3.36 },
-            { "d": 90, "v": 0.22, "i": 4 }
-        ]
-    },
-    {
-        "Q": 1.55,
-        "values": [
-            { "d": 25, "v": 2.90, "i": 1028 },
-            { "d": 32, "v": 1.62, "i": 220.3 },
-            { "d": 40, "v": 1.23, "i": 106.7 },
-            { "d": 50, "v": 0.73, "i": 28.7 },
-            { "d": 70, "v": 0.45, "i": 8.51 },
-            { "d": 80, "v": 0.31, "i": 3.56 },
-            { "d": 90, "v": 0.23 }
-        ]
-    },
-    {
-        "Q": 1.60,
-        "values": [
-            { "d": 25, "v": 2.99, "i": 1095 },
-            { "d": 32, "v": 1.67, "i": 234.7 },
-            { "d": 40, "v": 1.27, "i": 113.7 },
-            { "d": 50, "v": 0.75, "i": 30.4 },
-            { "d": 70, "v": 0.46, "i": 9.01 },
-            { "d": 80, "v": 0.32, "i": 3.77 },
-            { "d": 90, "v": 0.24 }
-        ]
-    },
-    {
-        "Q": 1.65,
-        "values": [
-            { "d": 25, "v": 3.08, "i": 1165 },
-            { "d": 32, "v": 1.72, "i": 249.6 },
-            { "d": 40, "v": 1.31, "i": 120.9 },
-            { "d": 50, "v": 0.78, "i": 32.2 },
-            { "d": 70, "v": 0.48, "i": 9.53 },
-            { "d": 80, "v": 0.33, "i": 3.98 },
-            { "d": 90, "v": 0.25 }
-        ]
-    },
-    {
-        "Q": 1.70,
-        "values": [
-            { "d": 32, "v": 1.78, "i": 265.0 },
-            { "d": 40, "v": 1.35, "i": 128.4 },
-            { "d": 50, "v": 0.80, "i": 34.0 },
-            { "d": 70, "v": 0.49, "i": 10.1 },
-            { "d": 80, "v": 0.34, "i": 4.20 },
-            { "d": 90, "v": 0.25 }
-        ]
-    },
-    {
-        "Q": 1.75,
-        "values": [
-            { "d": 32, "v": 1.83, "i": 260.8 },
-            { "d": 40, "v": 1.39, "i": 136.0 },
-            { "d": 50, "v": 0.82, "i": 35.9 },
-            { "d": 70, "v": 0.50, "i": 10.6 },
-            { "d": 80, "v": 0.35, "i": 4.42 },
-            { "d": 90, "v": 0.26 }
-        ]
-    },
-    {
-        "Q": 1.80,
-        "values": [
-            { "d": 32, "v": 1.88, "i": 297.1 },
-            { "d": 40, "v": 1.43, "i": 143.9 },
-            { "d": 50, "v": 0.85, "i": 37.8 },
-            { "d": 70, "v": 0.52, "i": 11.2 },
-            { "d": 80, "v": 0.36, "i": 4.65 },
-            { "d": 90, "v": 0.27, "i": 2.25 },
-            { "d": 100, "v": 0.212, "i": 1.27 }
-        ]
-    },
-    {
-        "Q": 1.85,
-        "values": [
-            { "d": 32, "v": 1.93, "i": 313.8 },
-            { "d": 40, "v": 1.47, "i": 152.0 },
-            { "d": 50, "v": 0.87, "i": 39.7 },
-            { "d": 70, "v": 0.53, "i": 11.7 },
-            { "d": 80, "v": 0.37, "i": 4.88 },
-            { "d": 90, "v": 0.28, "i": 2.36 },
-            { "d": 100, "v": 0.22, "i": 1.33 }
-        ]
-    },
-    {
-        "Q": 1.90,
-        "values": [
-            { "d": 32, "v": 1.99, "i": 331.0 },
-            { "d": 40, "v": 1.51, "i": 160.3 },
-            { "d": 50, "v": 0.89, "i": 41.8 },
-            { "d": 70, "v": 0.55, "i": 12.3 },
-            { "d": 80, "v": 0.38, "i": 5.12 },
-            { "d": 90, "v": 0.284, "i": 2.48 },
-            { "d": 100, "v": 0.224, "i": 1.39 }
-        ]
-    },
-    {
-        "Q": 1.95,
-        "values": [
-            { "d": 32, "v": 2.04, "i": 348.7 },
-            { "d": 40, "v": 1.55, "i": 168.9 },
-            { "d": 50, "v": 0.92, "i": 43.8 },
-            { "d": 70, "v": 0.56, "i": 12.9 },
-            { "d": 80, "v": 0.39, "i": 5.36 },
-            { "d": 90, "v": 0.29, "i": 2.59 },
-            { "d": 100, "v": 0.23, "i": 1.46 }
-        ]
-    },
-    {
-        "Q": 2.00,
-        "values": [
-            { "d": 32, "v": 2.09, "i": 366.8 },
-            { "d": 40, "v": 1.59, "i": 177.7 },
-            { "d": 50, "v": 0.94, "i": 45.9 },
-            { "d": 70, "v": 0.58, "i": 13.5 },
-            { "d": 80, "v": 0.40, "i": 5.61 },
-            { "d": 90, "v": 0.30, "i": 2.71 },
-            { "d": 100, "v": 0.24, "i": 1.52 }
-        ]
-    },
-    {
-        "Q": 2.10,
-        "values": [
-            { "d": 32, "v": 2.20, "i": 404.4 },
-            { "d": 40, "v": 1.67, "i": 195.9 },
-            { "d": 50, "v": 0.99, "i": 50.3 },
-            { "d": 70, "v": 0.60, "i": 14.8 },
-            { "d": 80, "v": 0.42, "i": 6.13 },
-            { "d": 90, "v": 0.31, "i": 2.96 },
-            { "d": 100, "v": 0.25, "i": 1.66 }
-        ]
-    },
-    {
-        "Q": 2.20,
-        "values": [
-            { "d": 32, "v": 2.30, "i": 443.8 },
-            { "d": 40, "v": 1.75, "i": 215.0 },
-            { "d": 50, "v": 1.04, "i": 54.8 },
-            { "d": 70, "v": 0.63, "i": 16.1 },
-            { "d": 80, "v": 0.44, "i": 6.66 },
-            { "d": 90, "v": 0.33, "i": 3.21 },
-            { "d": 100, "v": 0.26, "i": 1.80 }
-        ]
-    },
-    {
-        "Q": 2.30,
-        "values": [
-            { "d": 32, "v": 2.40, "i": 485.1 },
-            { "d": 40, "v": 1.83, "i": 235.0 },
-            { "d": 50, "v": 1.08, "i": 59.6 },
-            { "d": 70, "v": 0.66, "i": 17.4 },
-            { "d": 80, "v": 0.46, "i": 7.22 },
-            { "d": 90, "v": 0.34, "i": 3.48 },
-            { "d": 100, "v": 0.27, "i": 1.95 }
-        ]
-    },
-    {
-        "Q": 2.40,
-        "values": [
-            { "d": 32, "v": 2.51, "i": 528.2 },
-            { "d": 40, "v": 1.91, "i": 255.8 },
-            { "d": 50, "v": 1.13, "i": 64.5 },
-            { "d": 70, "v": 0.69, "i": 18.8 },
-            { "d": 80, "v": 0.48, "i": 7.79 },
-            { "d": 90, "v": 0.36, "i": 3.75 },
-            { "d": 100, "v": 0.28, "i": 2.10 }
-        ]
-    },
-    {
-        "Q": 2.50,
-        "values": [
-            { "d": 32, "v": 2.61, "i": 573.1 },
-            { "d": 40, "v": 1.99, "i": 277.6 },
-            { "d": 50, "v": 1.18, "i": 69.6 },
-            { "d": 70, "v": 0.72, "i": 20.3 },
-            { "d": 80, "v": 0.50, "i": 8.39 },
-            { "d": 90, "v": 0.37, "i": 4.04 },
-            { "d": 100, "v": 0.29, "i": 2.26 }
-        ]
-    },
-    {
-        "Q": 2.6,
-        "values": [
-            { "d": 32, "v": 2.72, "i": 619.9 },
-            { "d": 40, "v": 2.07, "i": 300.2 },
-            { "d": 50, "v": 1.22, "i": 74.9 },
-            { "d": 70, "v": 0.75, "i": 21.8 },
-            { "d": 80, "v": 0.52, "i": 9.01 },
-            { "d": 90, "v": 0.39, "i": 4.33 },
-            { "d": 100, "v": 0.31, "i": 2.42 }
-        ]
-    },
-    {
-        "Q": 2.7,
-        "values": [
-            { "d": 32, "v": 2.82, "i": 668.5 },
-            { "d": 40, "v": 2.15, "i": 323.8 },
-            { "d": 50, "v": 1.27, "i": 80.8 },
-            { "d": 70, "v": 0.78, "i": 23.4 },
-            { "d": 80, "v": 0.54, "i": 9.65 },
-            { "d": 90, "v": 0.40, "i": 4.64 },
-            { "d": 100, "v": 0.32, "i": 2.59 },
-            { "d": 125, "v": 0.20, "i": 0.88 }
-        ]
-    },
-    {
-        "Q": 2.8,
-        "values": [
-            { "d": 32, "v": 2.93, "i": 718.9 },
-            { "d": 40, "v": 2.23, "i": 348.2 },
-            { "d": 50, "v": 1.32, "i": 86.9 },
-            { "d": 70, "v": 0.81, "i": 25.0 },
-            { "d": 80, "v": 0.56, "i": 10.3 },
-            { "d": 90, "v": 0.42, "i": 4.95 },
-            { "d": 100, "v": 0.33, "i": 2.77 },
-            { "d": 125, "v": 0.21, "i": 0.94 }
-        ]
-    },
-    {
-        "Q": 2.9,
-        "values": [
-            { "d": 32, "v": 3.03, "i": 771.2 },
-            { "d": 40, "v": 2.31, "i": 373.5 },
-            { "d": 50, "v": 1.37, "i": 93.2 },
-            { "d": 70, "v": 0.83, "i": 26.7 },
-            { "d": 80, "v": 0.58, "i": 11.0 },
-            { "d": 90, "v": 0.43, "i": 5.27 },
-            { "d": 100, "v": 0.34, "i": 2.95 },
-            { "d": 125, "v": 0.218, "i": 1.00 }
-        ]
-    },
-    {
-        "Q": 3.0,
-        "values": [
-            { "d": 40, "v": 2.39, "i": 399.7 },
-            { "d": 50, "v": 1.41, "i": 99.7 },
-            { "d": 70, "v": 0.86, "i": 28.4 },
-            { "d": 80, "v": 0.60, "i": 11.7 },
-            { "d": 90, "v": 0.45, "i": 5.60 },
-            { "d": 100, "v": 0.35, "i": 3.13 },
-            { "d": 125, "v": 0.226, "i": 1.06 }
-        ]
-    },
-    {
-        "Q": 3.1,
-        "values": [
-            { "d": 40, "v": 2.47, "i": 426.8 },
-            { "d": 50, "v": 1.46, "i": 106.5 },
-            { "d": 70, "v": 0.89, "i": 30.2 },
-            { "d": 80, "v": 0.62, "i": 12.4 },
-            { "d": 90, "v": 0.46, "i": 5.95 },
-            { "d": 100, "v": 0.36, "i": 3.32 },
-            { "d": 125, "v": 0.23, "i": 1.12 }
-        ]
-    },
-    {
-        "Q": 3.2,
-        "values": [
-            { "d": 40, "v": 2.55, "i": 454.8 },
-            { "d": 50, "v": 1.51, "i": 113.4 },
-            { "d": 70, "v": 0.92, "i": 32.0 },
-            { "d": 80, "v": 0.64, "i": 13.1 },
-            { "d": 90, "v": 0.48, "i": 6.30 },
-            { "d": 100, "v": 0.38, "i": 3.51 },
-            { "d": 125, "v": 0.24, "i": 1.19 }
-        ]
-    },
-    {
-        "Q": 3.3,
-        "values": [
-            { "d": 40, "v": 2.63, "i": 483.7 },
-            { "d": 50, "v": 1.55, "i": 120.6 },
-            { "d": 70, "v": 0.95, "i": 33.9 },
-            { "d": 80, "v": 0.66, "i": 13.9 },
-            { "d": 90, "v": 0.49, "i": 6.66 },
-            { "d": 100, "v": 0.39, "i": 3.71 },
-            { "d": 125, "v": 0.249, "i": 1.25 }
-        ]
-    },
-    {
-        "Q": 3.4,
-        "values": [
-            { "d": 40, "v": 2.71, "i": 513.4 },
-            { "d": 50, "v": 1.60, "i": 128.1 },
-            { "d": 70, "v": 0.98, "i": 35.8 },
-            { "d": 80, "v": 0.68, "i": 14.7 },
-            { "d": 90, "v": 0.51, "i": 7.03 },
-            { "d": 100, "v": 0.40, "i": 3.92 },
-            { "d": 125, "v": 0.255, "i": 1.32 }
-        ]
-    },
-    {
-        "Q": 3.5,
-        "values": [
-            { "d": 40, "v": 2.79, "i": 544.1 },
-            { "d": 50, "v": 1.65, "i": 135.7 },
-            { "d": 70, "v": 1.01, "i": 37.8 },
-            { "d": 80, "v": 0.71, "i": 15.5 },
-            { "d": 90, "v": 0.52, "i": 7.41 },
-            { "d": 100, "v": 0.41, "i": 4.12 },
-            { "d": 125, "v": 0.26, "i": 1.39 }
-        ]
-    },
-    {
-        "Q": 3.6,
-        "values": [
-            { "d": 40, "v": 2.86, "i": 575.6 },
-            { "d": 50, "v": 1.70, "i": 143.6 },
-            { "d": 70, "v": 1.04, "i": 39.9 },
-            { "d": 80, "v": 0.73, "i": 16.3 },
-            { "d": 90, "v": 0.54, "i": 7.79 },
-            { "d": 100, "v": 0.42, "i": 4.34 },
-            { "d": 125, "v": 0.27, "i": 1.46 }
-        ]
-    },
-    {
-        "Q": 3.7,
-        "values": [
-            { "d": 40, "v": 2.94, "i": 608.0 },
-            { "d": 50, "v": 1.74, "i": 151.7 },
-            { "d": 70, "v": 1.07, "i": 42.0 },
-            { "d": 80, "v": 0.75, "i": 17.2 },
-            { "d": 90, "v": 0.55, "i": 8.19 },
-            { "d": 100, "v": 0.44, "i": 4.56 },
-            { "d": 125, "v": 0.28, "i": 1.54 },
-            { "d": 150, "v": 0.196, "i": 0.66 }
-        ]
-    },
-    {
-        "Q": 3.8,
-        "values": [
-            { "d": 40, "v": 3.02, "i": 641.4 },
-            { "d": 50, "v": 1.79, "i": 160.0 },
-            { "d": 70, "v": 1.09, "i": 44.1 },
-            { "d": 80, "v": 0.77, "i": 18.0 },
-            { "d": 90, "v": 0.57, "i": 8.60 },
-            { "d": 100, "v": 0.45, "i": 4.78 },
-            { "d": 125, "v": 0.286, "i": 1.61 },
-            { "d": 150, "v": 0.20, "i": 0.69 }
-        ]
-    },
-    {
-        "Q": 3.9,
-        "values": [
-            { "d": 50, "v": 1.84, "i": 168.5 },
-            { "d": 70, "v": 1.12, "i": 46.3 },
-            { "d": 80, "v": 0.79, "i": 18.9 },
-            { "d": 90, "v": 0.58, "i": 9.01 },
-            { "d": 100, "v": 0.46, "i": 5.01 },
-            { "d": 125, "v": 0.29, "i": 1.69 },
-            { "d": 150, "v": 0.207, "i": 0.72 }
-        ]
-    },
-    {
-        "Q": 4.0,
-        "values": [
-            { "d": 50, "v": 1.88, "i": 177.3 },
-            { "d": 70, "v": 1.15, "i": 48.5 },
-            { "d": 80, "v": 0.81, "i": 19.8 },
-            { "d": 90, "v": 0.60, "i": 9.44 },
-            { "d": 100, "v": 0.47, "i": 5.25 },
-            { "d": 125, "v": 0.30, "i": 1.76 },
-            { "d": 150, "v": 0.21, "i": 0.75 }
-        ]
-    },
-    {
-        "Q": 4.1,
-        "values": [
-            { "d": 50, "v": 1.93, "i": 186.2 },
-            { "d": 70, "v": 1.18, "i": 50.8 },
-            { "d": 80, "v": 0.83, "i": 20.7 },
-            { "d": 90, "v": 0.61, "i": 9.87 },
-            { "d": 100, "v": 0.48, "i": 5.49 },
-            { "d": 125, "v": 0.309, "i": 1.84 },
-            { "d": 150, "v": 0.217, "i": 0.79 }
-        ]
-    },
-    {
-        "Q": 4.2,
-        "values": [
-            { "d": 50, "v": 1.98, "i": 195.4 },
-            { "d": 70, "v": 1.21, "i": 53.1 },
-            { "d": 80, "v": 0.85, "i": 21.7 },
-            { "d": 90, "v": 0.63, "i": 10.3 },
-            { "d": 100, "v": 0.49, "i": 5.73 },
-            { "d": 125, "v": 0.316, "i": 1.92 },
-            { "d": 150, "v": 0.22, "i": 0.82 }
-        ]
-    },
-    {
-        "Q": 4.3,
-        "values": [
-            { "d": 50, "v": 2.02, "i": 204.8 },
-            { "d": 70, "v": 1.24, "i": 55.6 },
-            { "d": 80, "v": 0.87, "i": 22.6 },
-            { "d": 90, "v": 0.64, "i": 10.8 },
-            { "d": 100, "v": 0.51, "i": 5.98 },
-            { "d": 125, "v": 0.32, "i": 2.01 },
-            { "d": 150, "v": 0.228, "i": 0.86 }
-        ]
-    },
-    {
-        "Q": 4.4,
-        "values": [
-            { "d": 50, "v": 2.07, "i": 214.5 },
-            { "d": 70, "v": 1.27, "i": 58.2 },
-            { "d": 80, "v": 0.89, "i": 23.6 },
-            { "d": 90, "v": 0.66, "i": 11.2 },
-            { "d": 100, "v": 0.52, "i": 6.23 },
-            { "d": 125, "v": 0.33, "i": 2.09 },
-            { "d": 150, "v": 0.23, "i": 0.89 }
-        ]
-    },
-    {
-        "Q": 4.5,
-        "values": [
-            { "d": 50, "v": 2.12, "i": 224.3 },
-            { "d": 70, "v": 1.30, "i": 60.9 },
-            { "d": 80, "v": 0.91, "i": 24.6 },
-            { "d": 90, "v": 0.67, "i": 11.7 },
-            { "d": 100, "v": 0.53, "i": 6.49 },
-            { "d": 125, "v": 0.339, "i": 2.15 },
-            { "d": 150, "v": 0.238, "i": 0.93 }
-        ]
-    },
-    {
-        "Q": 4.7,
-        "values": [
-            { "d": 50, "v": 2.27, "i": 244.7 },
-            { "d": 70, "v": 1.35, "i": 60.5 },
-            { "d": 80, "v": 0.95, "i": 25.7 },
-            { "d": 90, "v": 0.70, "i": 12.7 },
-            { "d": 100, "v": 0.55, "i": 7.03 },
-            { "d": 125, "v": 0.35, "i": 2.35 },
-            { "d": 150, "v": 0.24, "i": 1.00 }
-        ]
-    },
-    {
-        "Q": 4.8,
-        "values": [
-            { "d": 50, "v": 2.26, "i": 255.3 },
-            { "d": 70, "v": 1.38, "i": 63.3 },
-            { "d": 80, "v": 0.97, "i": 27.8 },
-            { "d": 90, "v": 0.72, "i": 13.2 },
-            { "d": 100, "v": 0.57, "i": 7.30 },
-            { "d": 125, "v": 0.36, "i": 2.44 },
-            { "d": 150, "v": 0.25, "i": 1.04 }
-        ]
-    },
-    {
-        "Q": 4.9,
-        "values": [
-            { "d": 50, "v": 2.31, "i": 266.0 },
-            { "d": 70, "v": 1.41, "i": 72.2 },
-            { "d": 80, "v": 0.99, "i": 28.8 },
-            { "d": 90, "v": 0.73, "i": 13.7 },
-            { "d": 100, "v": 0.58, "i": 7.58 },
-            { "d": 125, "v": 0.37, "i": 2.53 },
-            { "d": 150, "v": 0.26, "i": 1.08 }
-        ]
-    },
-    {
-        "Q": 5.0,
-        "values": [
-            { "d": 50, "v": 2.35, "i": 277.0 },
-            { "d": 70, "v": 1.44, "i": 75.2 },
-            { "d": 80, "v": 1.01, "i": 29.9 },
-            { "d": 90, "v": 0.75, "i": 14.2 },
-            { "d": 100, "v": 0.59, "i": 7.86 },
-            { "d": 125, "v": 0.37, "i": 2.63 },
-            { "d": 150, "v": 0.265, "i": 1.12 }
-        ]
-    },
-    {
-        "Q": 5.1,
-        "values": [
-            { "d": 50, "v": 2.40, "i": 288.2 },
-            { "d": 70, "v": 1.47, "i": 78.3 },
-            { "d": 80, "v": 1.03, "i": 31.1 },
-            { "d": 90, "v": 0.76, "i": 14.7 },
-            { "d": 100, "v": 0.60, "i": 8.15 },
-            { "d": 125, "v": 0.38, "i": 2.72 },
-            { "d": 150, "v": 0.27, "i": 1.16 }
-        ]
-    },
-    {
-        "Q": 5.2,
-        "values": [
-            { "d": 50, "v": 2.45, "i": 299.6 },
-            { "d": 70, "v": 1.50, "i": 81.4 },
-            { "d": 80, "v": 1.05, "i": 32.2 },
-            { "d": 90, "v": 0.78, "i": 15.3 },
-            { "d": 100, "v": 0.61, "i": 8.44 },
-            { "d": 125, "v": 0.39, "i": 2.82 },
-            { "d": 150, "v": 0.276, "i": 1.20 }
-        ]
-    },
-    {
-        "Q": 5.3,
-        "values": [
-            { "d": 50, "v": 2.50, "i": 311.2 },
-            { "d": 70, "v": 1.53, "i": 84.5 },
-            { "d": 80, "v": 1.07, "i": 33.4 },
-            { "d": 90, "v": 0.79, "i": 15.8 },
-            { "d": 100, "v": 0.62, "i": 8.74 },
-            { "d": 125, "v": 0.399, "i": 2.92 },
-            { "d": 150, "v": 0.28, "i": 1.24 }
-        ]
-    },
-    {
-        "Q": 5.4,
-        "values": [
-            { "d": 50, "v": 2.54, "i": 323.1 },
-            { "d": 70, "v": 1.55, "i": 87.7 },
-            { "d": 80, "v": 1.09, "i": 34.6 },
-            { "d": 90, "v": 0.81, "i": 16.4 },
-            { "d": 100, "v": 0.64, "i": 9.05 },
-            { "d": 125, "v": 0.407, "i": 3.02 },
-            { "d": 150, "v": 0.286, "i": 1.28 }
-        ]
-    },
-    {
-        "Q": 5.5,
-        "values": [
-            { "d": 50, "v": 2.59, "i": 335.1 },
-            { "d": 70, "v": 1.58, "i": 91.0 },
-            { "d": 80, "v": 1.11, "i": 35.8 },
-            { "d": 90, "v": 0.82, "i": 16.9 },
-            { "d": 100, "v": 0.65, "i": 9.36 },
-            { "d": 125, "v": 0.41, "i": 3.12 },
-            { "d": 150, "v": 0.29, "i": 1.32 }
-        ]
-    },
-    {
-        "Q": 5.6,
-        "values": [
-            { "d": 50, "v": 2.64, "i": 347.4 },
-            { "d": 70, "v": 1.61, "i": 94.3 },
-            { "d": 80, "v": 1.13, "i": 37.0 },
-            { "d": 90, "v": 0.84, "i": 17.5 },
-            { "d": 100, "v": 0.66, "i": 9.67 },
-            { "d": 125, "v": 0.42, "i": 3.22 },
-            { "d": 150, "v": 0.297, "i": 1.37 }
-        ]
-    },
-    {
-        "Q": 5.7,
-        "values": [
-            { "d": 50, "v": 2.68, "i": 359.9 },
-            { "d": 70, "v": 1.64, "i": 97.7 },
-            { "d": 80, "v": 1.15, "i": 38.2 },
-            { "d": 90, "v": 0.85, "i": 18.1 },
-            { "d": 100, "v": 0.67, "i": 9.99 },
-            { "d": 125, "v": 0.43, "i": 3.32 },
-            { "d": 150, "v": 0.30, "i": 1.41 }
-        ]
-    },
-    {
-        "Q": 5.8,
-        "values": [
-            { "d": 50, "v": 2.73, "i": 372.7 },
-            { "d": 70, "v": 1.67, "i": 101.2 },
-            { "d": 80, "v": 1.17, "i": 39.5 },
-            { "d": 90, "v": 0.87, "i": 18.7 },
-            { "d": 100, "v": 0.68, "i": 10.3 },
-            { "d": 125, "v": 0.437, "i": 3.43 },
-            { "d": 150, "v": 0.307, "i": 1.45 }
-        ]
-    },
-    {
-        "Q": 5.9,
-        "values": [
-            { "d": 50, "v": 2.78, "i": 385.7 },
-            { "d": 70, "v": 1.70, "i": 104.7 },
-            { "d": 80, "v": 1.19, "i": 40.8 },
-            { "d": 90, "v": 0.88, "i": 19.3 },
-            { "d": 100, "v": 0.69, "i": 10.6 },
-            { "d": 125, "v": 0.445, "i": 3.54 },
-            { "d": 150, "v": 0.31, "i": 1.50 }
-        ]
-    },
-    {
-        "Q": 6.0,
-        "values": [
-            { "d": 50, "v": 2.83, "i": 398.8 },
-            { "d": 70, "v": 1.73, "i": 108.3 },
-            { "d": 80, "v": 1.21, "i": 42.0 },
-            { "d": 90, "v": 0.90, "i": 19.9 },
-            { "d": 100, "v": 0.71, "i": 11.0 },
-            { "d": 125, "v": 0.45, "i": 3.65 },
-            { "d": 150, "v": 0.318, "i": 1.54 }
-        ]
-    },
-    {
-        "Q": 6.1,
-        "values": [
-            { "d": 50, "v": 2.87, "i": 412.2 },
-            { "d": 70, "v": 1.76, "i": 112.0 },
-            { "d": 80, "v": 1.23, "i": 43.4 },
-            { "d": 90, "v": 0.91, "i": 20.5 },
-            { "d": 100, "v": 0.72, "i": 11.3 },
-            { "d": 125, "v": 0.46, "i": 3.76 },
-            { "d": 150, "v": 0.32, "i": 1.60 }
-        ]
-    },
-    {
-        "Q": 6.2,
-        "values": [
-            { "d": 50, "v": 2.92, "i": 425.9 },
-            { "d": 70, "v": 1.79, "i": 115.7 },
-            { "d": 80, "v": 1.25, "i": 44.9 },
-            { "d": 90, "v": 0.93, "i": 21.1 },
-            { "d": 100, "v": 0.73, "i": 11.7 },
-            { "d": 125, "v": 0.467, "i": 3.87 },
-            { "d": 150, "v": 0.329, "i": 1.64 }
-        ]
-    },
-    {
-        "Q": 6.3,
-        "values": [
-            { "d": 50, "v": 2.97, "i": 439.7 },
-            { "d": 70, "v": 1.81, "i": 119.4 },
-            { "d": 80, "v": 1.27, "i": 46.3 },
-            { "d": 90, "v": 0.94, "i": 21.8 },
-            { "d": 100, "v": 0.74, "i": 12.0 },
-            { "d": 125, "v": 0.475, "i": 3.98 },
-            { "d": 150, "v": 0.33, "i": 1.68 }
-        ]
-    },
-    {
-        "Q": 6.4,
-        "values": [
-            { "d": 50, "v": 3.01, "i": 453.8 },
-            { "d": 70, "v": 1.84, "i": 123.2 },
-            { "d": 80, "v": 1.29, "i": 47.8 },
-            { "d": 90, "v": 0.96, "i": 22.4 },
-            { "d": 100, "v": 0.75, "i": 12.4 },
-            { "d": 125, "v": 0.48, "i": 4.10 },
-            { "d": 150, "v": 0.339, "i": 1.73 }
-        ]
-    },
-    {
-        "Q": 6.5,
-        "values": [
-            { "d": 70, "v": 1.87, "i": 127.1 },
-            { "d": 80, "v": 1.31, "i": 49.3 },
-            { "d": 90, "v": 0.97, "i": 23.1 },
-            { "d": 100, "v": 0.77, "i": 12.7 },
-            { "d": 125, "v": 0.49, "i": 4.21 },
-            { "d": 150, "v": 0.34, "i": 1.78 }
-        ]
-    },
-    {
-        "Q": 6.6,
-        "values": [
-            { "d": 70, "v": 1.90, "i": 131.1 },
-            { "d": 80, "v": 1.33, "i": 50.8 },
-            { "d": 90, "v": 0.99, "i": 23.7 },
-            { "d": 100, "v": 0.78, "i": 13.1 },
-            { "d": 125, "v": 0.498, "i": 4.33 },
-            { "d": 150, "v": 0.35, "i": 1.83 }
-        ]
-    },
-    {
-        "Q": 6.7,
-        "values": [
-            { "d": 70, "v": 1.93, "i": 135.1 },
-            { "d": 80, "v": 1.35, "i": 52.4 },
-            { "d": 90, "v": 1.00, "i": 24.4 },
-            { "d": 100, "v": 0.79, "i": 13.4 },
-            { "d": 125, "v": 0.505, "i": 4.45 },
-            { "d": 150, "v": 0.355, "i": 1.88 }
-        ]
-    },
-    {
-        "Q": 6.8,
-        "values": [
-            { "d": 70, "v": 1.96, "i": 139.1 },
-            { "d": 80, "v": 1.37, "i": 54.0 },
-            { "d": 90, "v": 1.02, "i": 25.1 },
-            { "d": 100, "v": 0.80, "i": 13.8 },
-            { "d": 125, "v": 0.51, "i": 4.57 },
-            { "d": 150, "v": 0.36, "i": 1.93 }
-        ]
-    },
-    {
-        "Q": 6.9,
-        "values": [
-            { "d": 70, "v": 1.99, "i": 143.2 },
-            { "d": 80, "v": 1.39, "i": 55.6 },
-            { "d": 90, "v": 1.03, "i": 25.8 },
-            { "d": 100, "v": 0.81, "i": 14.2 },
-            { "d": 125, "v": 0.52, "i": 4.69 },
-            { "d": 150, "v": 0.366, "i": 1.98 }
-        ]
-    },
-    {
-        "Q": 7.0,
-        "values": [
-            { "d": 70, "v": 2.02, "i": 147.4 },
-            { "d": 80, "v": 1.41, "i": 57.2 },
-            { "d": 90, "v": 1.05, "i": 26.5 },
-            { "d": 100, "v": 0.82, "i": 14.6 },
-            { "d": 125, "v": 0.527, "i": 4.82 },
-            { "d": 150, "v": 0.37, "i": 2.03 }
-        ]
-    },
-    {
-        "Q": 7.1,
-        "values": [
-            { "d": 70, "v": 2.04, "i": 151.7 },
-            { "d": 80, "v": 1.43, "i": 58.8 },
-            { "d": 90, "v": 1.06, "i": 27.2 },
-            { "d": 100, "v": 0.84, "i": 15.0 },
-            { "d": 125, "v": 0.535, "i": 4.94 },
-            { "d": 150, "v": 0.376, "i": 2.09 }
-        ]
-    },
-    {
-        "Q": 7.2,
-        "values": [
-            { "d": 70, "v": 2.07, "i": 156.0 },
-            { "d": 80, "v": 1.45, "i": 60.5 },
-            { "d": 90, "v": 1.08, "i": 27.9 },
-            { "d": 100, "v": 0.85, "i": 15.3 },
-            { "d": 125, "v": 0.54, "i": 5.07 },
-            { "d": 150, "v": 0.38, "i": 2.14 }
-        ]
-    },
-    {
-        "Q": 7.3,
-        "values": [
-            { "d": 70, "v": 2.10, "i": 160.3 },
-            { "d": 80, "v": 1.47, "i": 62.2 },
-            { "d": 90, "v": 1.09, "i": 28.6 },
-            { "d": 100, "v": 0.86, "i": 15.7 },
-            { "d": 125, "v": 0.55, "i": 5.20 },
-            { "d": 150, "v": 0.387, "i": 2.19 }
-        ]
-    },
-    {
-        "Q": 7.4,
-        "values": [
-            { "d": 70, "v": 2.13, "i": 164.8 },
-            { "d": 80, "v": 1.49, "i": 63.9 },
-            { "d": 90, "v": 1.11, "i": 29.4 },
-            { "d": 100, "v": 0.87, "i": 16.1 },
-            { "d": 125, "v": 0.558, "i": 5.33 },
-            { "d": 150, "v": 0.39, "i": 2.24 }
-        ]
-    },
-    {
-        "Q": 7.5,
-        "values": [
-            { "d": 70, "v": 2.16, "i": 169.2 },
-            { "d": 80, "v": 1.51, "i": 65.6 },
-            { "d": 90, "v": 1.12, "i": 30.1 },
-            { "d": 100, "v": 0.88, "i": 16.6 },
-            { "d": 125, "v": 0.565, "i": 5.46 },
-            { "d": 150, "v": 0.397, "i": 2.30 }
-        ]
-    },
-    {
-        "Q": 7.6,
-        "values": [
-            { "d": 70, "v": 2.19, "i": 173.8 },
-            { "d": 80, "v": 1.53, "i": 67.4 },
-            { "d": 90, "v": 1.14, "i": 30.9 },
-            { "d": 100, "v": 0.89, "i": 17.0 },
-            { "d": 125, "v": 0.57, "i": 5.59 },
-            { "d": 150, "v": 0.40, "i": 2.36 }
-        ]
-    },
-    {
-        "Q": 7.7,
-        "values": [
-            { "d": 70, "v": 2.22, "i": 178.4 },
-            { "d": 80, "v": 1.55, "i": 69.2 },
-            { "d": 90, "v": 1.15, "i": 31.6 },
-            { "d": 100, "v": 0.91, "i": 17.4 },
-            { "d": 125, "v": 0.58, "i": 5.73 },
-            { "d": 150, "v": 0.408, "i": 2.41 }
-        ]
-    },
-    {
-        "Q": 7.8,
-        "values": [
-            { "d": 70, "v": 2.25, "i": 183.0 },
-            { "d": 80, "v": 1.57, "i": 71.0 },
-            { "d": 90, "v": 1.17, "i": 32.4 },
-            { "d": 100, "v": 0.92, "i": 17.8 },
-            { "d": 125, "v": 0.595, "i": 5.86 },
-            { "d": 150, "v": 0.41, "i": 2.47 }
-        ]
-    },
-    {
-        "Q": 7.9,
-        "values": [
-            { "d": 70, "v": 2.27, "i": 187.8 },
-            { "d": 80, "v": 1.59, "i": 72.8 },
-            { "d": 90, "v": 1.18, "i": 33.2 },
-            { "d": 100, "v": 0.93, "i": 18.2 },
-            { "d": 125, "v": 0.60, "i": 6.00 },
-            { "d": 150, "v": 0.419, "i": 2.53 }
-        ]
-    },
-    {
-        "Q": 8.0,
-        "values": [
-            { "d": 70, "v": 2.30, "i": 192.6 },
-            { "d": 80, "v": 1.61, "i": 74.7 },
-            { "d": 90, "v": 1.20, "i": 34.0 },
-            { "d": 100, "v": 0.94, "i": 18.7 },
-            { "d": 125, "v": 0.60, "i": 6.14 },
-            { "d": 150, "v": 0.42, "i": 2.58 }
-        ]
-    },
-    {
-        "Q": 8.1,
-        "values": [
-            { "d": 70, "v": 2.33, "i": 197.4 },
-            { "d": 80, "v": 1.63, "i": 76.6 },
-            { "d": 90, "v": 1.21, "i": 34.7 },
-            { "d": 100, "v": 0.95, "i": 19.1 },
-            { "d": 125, "v": 0.61, "i": 6.28 },
-            { "d": 150, "v": 0.429, "i": 2.64 }
-        ]
-    },
-    {
-        "Q": 8.2,
-        "values": [
-            { "d": 70, "v": 2.36, "i": 202.3 },
-            { "d": 80, "v": 1.65, "i": 78.5 },
-            { "d": 90, "v": 1.23, "i": 35.6 },
-            { "d": 100, "v": 0.97, "i": 19.5 },
-            { "d": 125, "v": 0.618, "i": 6.42 },
-            { "d": 150, "v": 0.435, "i": 2.70 }
-        ]
-    },
-    {
-        "Q": 8.3,
-        "values": [
-            { "d": 70, "v": 2.40, "i": 207.3 },
-            { "d": 80, "v": 1.67, "i": 80.4 },
-            { "d": 90, "v": 1.24, "i": 36.5 },
-            { "d": 100, "v": 0.98, "i": 20.0 },
-            { "d": 125, "v": 0.625, "i": 6.57 },
-            { "d": 150, "v": 0.44, "i": 2.76 }
-        ]
-    },
-    {
-        "Q": 8.4,
-        "values": [
-            { "d": 70, "v": 2.42, "i": 212.3 },
-            { "d": 80, "v": 1.69, "i": 82.3 },
-            { "d": 90, "v": 1.26, "i": 37.3 },
-            { "d": 100, "v": 0.99, "i": 20.4 },
-            { "d": 125, "v": 0.63, "i": 6.71 },
-            { "d": 150, "v": 0.445, "i": 2.82 }
-        ]
-    },
-    {
-        "Q": 8.5,
-        "values": [
-            { "d": 70, "v": 2.45, "i": 217.4 },
-            { "d": 80, "v": 1.71, "i": 84.3 },
-            { "d": 90, "v": 1.27, "i": 38.2 },
-            { "d": 100, "v": 1.00, "i": 20.9 },
-            { "d": 125, "v": 0.64, "i": 6.86 },
-            { "d": 150, "v": 0.45, "i": 2.88 }
-        ]
-    },
-    {
-        "Q": 8.6,
-        "values": [
-            { "d": 70, "v": 2.48, "i": 222.5 },
-            { "d": 80, "v": 1.73, "i": 86.3 },
-            { "d": 90, "v": 1.29, "i": 39.1 },
-            { "d": 100, "v": 1.01, "i": 21.3 },
-            { "d": 125, "v": 0.648, "i": 7.01 },
-            { "d": 150, "v": 0.456, "i": 2.94 }
-        ]
-    },
-    {
-        "Q": 8.7,
-        "values": [
-            { "d": 70, "v": 2.50, "i": 227.7 },
-            { "d": 80, "v": 1.75, "i": 88.3 },
-            { "d": 90, "v": 1.30, "i": 40.1 },
-            { "d": 100, "v": 1.02, "i": 21.8 },
-            { "d": 125, "v": 0.655, "i": 7.16 },
-            { "d": 150, "v": 0.46, "i": 3.01 }
-        ]
-    },
-    {
-        "Q": 8.8,
-        "values": [
-            { "d": 70, "v": 2.53, "i": 233.0 },
-            { "d": 80, "v": 1.77, "i": 90.4 },
-            { "d": 90, "v": 1.32, "i": 41.0 },
-            { "d": 100, "v": 1.04, "i": 22.3 },
-            { "d": 125, "v": 0.66, "i": 7.31 },
-            { "d": 150, "v": 0.466, "i": 3.07 }
-        ]
-    },
-    {
-        "Q": 8.9,
-        "values": [
-            { "d": 70, "v": 2.56, "i": 238.3 },
-            { "d": 80, "v": 1.79, "i": 92.4 },
-            { "d": 90, "v": 1.33, "i": 41.9 },
-            { "d": 100, "v": 1.05, "i": 22.7 },
-            { "d": 125, "v": 0.67, "i": 7.46 },
-            { "d": 150, "v": 0.47, "i": 3.13 }
-        ]
-    },
-    {
-        "Q": 9.0,
-        "values": [
-            { "d": 70, "v": 2.59, "i": 243.7 },
-            { "d": 80, "v": 1.81, "i": 94.5 },
-            { "d": 90, "v": 1.35, "i": 42.9 },
-            { "d": 100, "v": 1.06, "i": 23.2 },
-            { "d": 125, "v": 0.678, "i": 7.62 },
-            { "d": 150, "v": 0.477, "i": 3.20 }
-        ]
-    },
-    {
-        "Q": 9.1,
-        "values": [
-            { "d": 70, "v": 2.62, "i": 249.1 },
-            { "d": 80, "v": 1.83, "i": 96.6 },
-            { "d": 90, "v": 1.36, "i": 43.8 },
-            { "d": 100, "v": 1.07, "i": 23.7 },
-            { "d": 125, "v": 0.686, "i": 7.77 },
-            { "d": 150, "v": 0.48, "i": 3.26 }
-        ]
-    },
-    {
-        "Q": 9.2,
-        "values": [
-            { "d": 70, "v": 2.65, "i": 254.6 },
-            { "d": 80, "v": 1.85, "i": 98.8 },
-            { "d": 90, "v": 1.37, "i": 44.8 },
-            { "d": 100, "v": 1.08, "i": 24.2 },
-            { "d": 125, "v": 0.69, "i": 7.93 },
-            { "d": 150, "v": 0.488, "i": 3.32 }
-        ]
-    },
-    {
-        "Q": 9.3,
-        "values": [
-            { "d": 70, "v": 2.68, "i": 260.2 },
-            { "d": 80, "v": 1.87, "i": 100.9 },
-            { "d": 90, "v": 1.39, "i": 45.8 },
-            { "d": 100, "v": 1.09, "i": 24.7 },
-            { "d": 125, "v": 0.70, "i": 8.09 },
-            { "d": 150, "v": 0.49, "i": 3.39 }
-        ]
-    },
-    {
-        "Q": 9.4,
-        "values": [
-            { "d": 70, "v": 2.71, "i": 265.8 },
-            { "d": 80, "v": 1.89, "i": 103.1 },
-            { "d": 90, "v": 1.40, "i": 46.8 },
-            { "d": 100, "v": 1.11, "i": 25.2 },
-            { "d": 125, "v": 0.708, "i": 8.25 },
-            { "d": 150, "v": 0.498, "i": 3.46 }
-        ]
-    },
-    {
-        "Q": 9.5,
-        "values": [
-            { "d": 70, "v": 2.74, "i": 271.5 },
-            { "d": 80, "v": 1.91, "i": 105.3 },
-            { "d": 90, "v": 1.42, "i": 47.8 },
-            { "d": 100, "v": 1.12, "i": 25.7 },
-            { "d": 125, "v": 0.716, "i": 8.41 },
-            { "d": 150, "v": 0.50, "i": 3.52 }
-        ]
-    },
-    {
-        "Q": 9.6,
-        "values": [
-            { "d": 70, "v": 2.76, "i": 277.3 },
-            { "d": 80, "v": 1.93, "i": 107.6 },
-            { "d": 90, "v": 1.43, "i": 48.8 },
-            { "d": 100, "v": 1.13, "i": 26.2 },
-            { "d": 125, "v": 0.72, "i": 8.57 },
-            { "d": 150, "v": 0.509, "i": 3.59 }
-        ]
-    },
-    {
-        "Q": 9.7,
-        "values": [
-            { "d": 70, "v": 2.79, "i": 283.1 },
-            { "d": 80, "v": 1.95, "i": 109.8 },
-            { "d": 90, "v": 1.45, "i": 49.8 },
-            { "d": 100, "v": 1.14, "i": 26.7 },
-            { "d": 125, "v": 0.73, "i": 8.74 },
-            { "d": 150, "v": 0.51, "i": 3.66 }
-        ]
-    },
-    {
-        "Q": 9.8,
-        "values": [
-            { "d": 70, "v": 2.82, "i": 288.9 },
-            { "d": 80, "v": 1.97, "i": 112.1 },
-            { "d": 90, "v": 1.46, "i": 50.8 },
-            { "d": 100, "v": 1.15, "i": 27.2 },
-            { "d": 125, "v": 0.738, "i": 8.90 },
-            { "d": 150, "v": 0.52, "i": 3.73 }
-        ]
-    },
-    {
-        "Q": 9.9,
-        "values": [
-            { "d": 70, "v": 2.85, "i": 294.9 },
-            { "d": 80, "v": 1.99, "i": 114.4 },
-            { "d": 90, "v": 1.48, "i": 51.9 },
-            { "d": 100, "v": 1.17, "i": 27.8 },
-            { "d": 125, "v": 0.746, "i": 9.07 },
-            { "d": 150, "v": 0.525, "i": 3.80 }
-        ]
-    },
-    {
-        "Q": 10.0,
-        "values": [
-            { "d": 70, "v": 2.88, "i": 300.9 },
-            { "d": 80, "v": 2.01, "i": 116.7 },
-            { "d": 90, "v": 1.49, "i": 52.9 },
-            { "d": 100, "v": 1.18, "i": 28.3 },
-            { "d": 125, "v": 0.75, "i": 9.24 },
-            { "d": 150, "v": 0.53, "i": 3.87 }
-        ]
-    }
-];
 
 const npToAlphaTable = [
     // Первая часть (0.000 - 0.050)
@@ -2691,12 +667,3 @@ const npToAlphaTable = [
     { np: 725.000, alpha: 161.06 }, { np: 730.000, alpha: 162.11 }, { np: 735.000, alpha: 163.17 },
     { np: 740.000, alpha: 164.22 }, { np: 745.000, alpha: 165.28 }, { np: 755.000, alpha: 167.39 }
 ];
-
-// for (let i = 0.000; i <= 0.195; i += 0.001) {
-//     let id = Number(i.toFixed(3));
-//     console.log(id, findAlphaByNP(id));
-// }
-// for (let i = 0; i <= 755; i += 1) {
-//     let id = Number(i.toFixed(3));
-//     console.log(id, findAlphaByNP(id));
-// }
