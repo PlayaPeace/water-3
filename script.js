@@ -16,6 +16,9 @@ let diameterInput;
 let qInput;
 let hGar;
 let hInput;
+//new part 04.02
+let numRisers;
+let dictatingDevice;
 
 //calculates
 let markFirstFloor;
@@ -55,6 +58,9 @@ for (let elem = 0; elem < inputs.length; elem++){
                 if (text) text.textContent = numFloors;
 
                 text = document.getElementById('data-num-floors-text5');
+                if (text) text.textContent = numFloors;
+
+                text = document.getElementById('data-num-floors-text6');
                 if (text) text.textContent = numFloors;
             }
 
@@ -231,6 +237,29 @@ for (let elem = 0; elem < inputs.length; elem++){
                 let h = Number((hInput - 0.3).toFixed(1));
                 text = document.getElementById('h-1');
                 if (text) text.textContent = h;
+            }
+
+            //new part 04.02
+            if (this.hasAttribute('data-risers-input')) {
+                numRisers = this.value;
+                allValue('[data-risers-input]', numRisers);
+
+                let element = document.getElementById('num-risers-1');
+                if (element) element.textContent = numRisers;
+
+                element = document.getElementById('num-risers-2');
+                if (element) element.textContent = numRisers;
+
+                element = document.getElementById('num-risers-3');
+                if (element) element.textContent = numRisers;
+            }
+
+            if (this.hasAttribute('data-dictating-device-input')) {
+                dictatingDevice = this.value;
+                allValue('[data-dictating-device-input]', dictatingDevice);
+
+                let element = document.getElementById('dictating-device-1');
+                if (element) element.textContent = dictatingDevice;
             }
 
             if (markInput && exceedingInput) {
