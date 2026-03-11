@@ -49,7 +49,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 if (text) text.textContent = numFloors;
 
                 text = document.getElementById('data-num-floors-text2');
-                if (text) text.textContent = numFloors;
+                if (text) text.textContent = Number(numFloors) - 1 + "";
 
                 text = document.getElementById('data-num-floors-text3');
                 if (text) text.textContent = numFloors;
@@ -260,6 +260,9 @@ for (let elem = 0; elem < inputs.length; elem++){
 
                 let element = document.getElementById('dictating-device-1');
                 if (element) element.textContent = dictatingDevice;
+
+                element = document.getElementById('dictating-device-2');
+                if (element) element.textContent = dictatingDevice;
             }
 
             if (markInput && exceedingInput) {
@@ -277,7 +280,7 @@ for (let elem = 0; elem < inputs.length; elem++){
             }
 
             if (markFirstFloor && floorHeight && floorThicknessInput && numFloors) {
-                markLastFloor = Number(markFirstFloor) + (Number(floorHeight) + Number(floorThicknessInput)) * Number(numFloors);
+                markLastFloor = Number(markFirstFloor) + (Number(floorHeight) + Number(floorThicknessInput)) * Number(numFloors-1);
                 markLastFloor = Number(markLastFloor.toFixed(1));
 
                 let text = document.getElementById('data-mark-lf-text1');
