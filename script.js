@@ -62,6 +62,9 @@ for (let elem = 0; elem < inputs.length; elem++){
 
                 text = document.getElementById('data-num-floors-text6');
                 if (text) text.textContent = numFloors;
+				
+				text = document.getElementById('data-num-floors-text7');
+                if (text) text.textContent = numFloors;
             }
 
             if (this.hasAttribute('data-floor-height')) {
@@ -73,6 +76,9 @@ for (let elem = 0; elem < inputs.length; elem++){
 
                 text = document.getElementById('data-floor-height-text2');
                 if (text) text.textContent = floorHeight;
+				
+				text = document.getElementById('data-floor-height-text3');
+                if (text) text.textContent = floorHeight;
             }
 
             if (this.hasAttribute('data-population')) {
@@ -83,6 +89,9 @@ for (let elem = 0; elem < inputs.length; elem++){
                 if (text) text.textContent = population;
 
                 text = document.getElementById('data-population-text2');
+                if (text) text.textContent = population;
+				
+				text = document.getElementById('data-population-text3');
                 if (text) text.textContent = population;
             }
 
@@ -128,6 +137,9 @@ for (let elem = 0; elem < inputs.length; elem++){
 
                 text = document.getElementById('data-exceeding-input-text2');
                 if (text) text.textContent = exceedingInput;
+				
+				text = document.getElementById('data-exceeding-input-text3');
+                if (text) text.textContent = exceedingInput;
             }
 
             if (this.hasAttribute('data-floor-thickness-input')) {
@@ -155,6 +167,9 @@ for (let elem = 0; elem < inputs.length; elem++){
                 if (text) text.textContent = basementHeightInput;
 
                 text = document.getElementById('data-basement-height-text2');
+                if (text) text.textContent = basementHeightInput;
+				
+				text = document.getElementById('data-basement-height-text3');
                 if (text) text.textContent = basementHeightInput;
 
             }
@@ -225,6 +240,9 @@ for (let elem = 0; elem < inputs.length; elem++){
 
                 text = document.getElementById('hGar-2');
                 if (text) text.textContent = hGar;
+				
+				text = document.getElementById('hGar-3');
+                if (text) text.textContent = hGar;
             }
 
             if (this.hasAttribute('data-h-input')) {
@@ -232,6 +250,9 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[data-h-input]', hInput);
 
                 let text = document.getElementById('hInput-1');
+                if (text) text.textContent = hInput;
+				
+				text = document.getElementById('hInput-2');
                 if (text) text.textContent = hInput;
 
                 let h = Number((hInput - 0.3).toFixed(1));
