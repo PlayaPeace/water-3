@@ -10,6 +10,7 @@
 </head>
 <body>
 
+<div id="inputs-panel">
 <label for="">Этажность <input type="text" placeholder="Введите этажность" data-num-floors></label><br><br>
 <label for="">Высота этажа <input type="text" placeholder="Введите высоту" data-floor-height></label><br><br>
 <label for="">Заселенность чел/кв  <input type="text" placeholder="Введите значение" data-population></label><br><br>
@@ -28,7 +29,9 @@
 <!--new part 04.02-->
 <label for="">Количество стояков <input type="text" data-risers-input></label><br><br>
 <label for="">Диктующий прибор <input type="text" data-dictating-device-input></label><br><br>
+</div>
 
+<div id="document-content">
 <p class="mso-normal">
     <span class="text-content">
 		Исходные данные для проектирования жилого дома (из задания)
@@ -483,7 +486,7 @@
 
 <p class="mso-heading">
     <span class="text-content">
-       Н<sub>вод</sub> = S × q² = 0,011 × <span id="q-2"></span> = <span id="hVod-1"></span> (м).
+       Н<sub>вод</sub> = S × q² = 0,011 × <span id="q-2"></span>² = <span id="hVod-1"></span> (м).
     </span>
 </p>
 
@@ -628,7 +631,9 @@
         Данные по гидравлическому расчёту дворовой водоотводящей сети помещаются в сводную таблицу 2.1.
     </span>
 </p>
+</div>
 
 <script src="script.js"></script>
+<script src="copy-margins.js"></script>
 </body>
 </html>
